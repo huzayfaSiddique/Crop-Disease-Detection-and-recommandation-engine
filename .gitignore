@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+venv/
+env/
+.venv/
+
+# PyTorch / Machine Learning weights & data
+*.pth
+*.pt
+*.onnx
+*.zip
+dataset/
+ml/data/raw/
+ml/data/processed/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+docs/

@@ -1,0 +1,75 @@
+{
+  "Bacterial_spot": {
+    "precision": 0.9455782312925171,
+    "recall": 0.9297658862876255,
+    "f1-score": 0.9376053962900506,
+    "support": 299.0
+  },
+  "Early_blight": {
+    "precision": 0.8842975206611571,
+    "recall": 0.7181208053691275,
+    "f1-score": 0.7925925925925926,
+    "support": 149.0
+  },
+  "Late_blight": {
+    "precision": 0.9057971014492754,
+    "recall": 0.9124087591240876,
+    "f1-score": 0.9090909090909091,
+    "support": 274.0
+  },
+  "Leaf_Mold": {
+    "precision": 0.9809523809523809,
+    "recall": 0.7744360902255639,
+    "f1-score": 0.865546218487395,
+    "support": 133.0
+  },
+  "Septoria_leaf_spot": {
+    "precision": 0.9078498293515358,
+    "recall": 0.926829268292683,
+    "f1-score": 0.9172413793103448,
+    "support": 287.0
+  },
+  "Spider_mites Two-spotted_spider_mite": {
+    "precision": 0.8884615384615384,
+    "recall": 0.90234375,
+    "f1-score": 0.8953488372093024,
+    "support": 256.0
+  },
+  "Target_Spot": {
+    "precision": 0.8,
+    "recall": 0.9289099526066351,
+    "f1-score": 0.8596491228070176,
+    "support": 211.0
+  },
+  "Yellow_Leaf_Curl_Virus": {
+    "precision": 0.994026284348865,
+    "recall": 0.985781990521327,
+    "f1-score": 0.9898869720404521,
+    "support": 844.0
+  },
+  "mosaic_virus": {
+    "precision": 0.9772727272727273,
+    "recall": 0.86,
+    "f1-score": 0.9148936170212766,
+    "support": 50.0
+  },
+  "healthy": {
+    "precision": 0.8875502008032129,
+    "recall": 1.0,
+    "f1-score": 0.9404255319148936,
+    "support": 221.0
+  },
+  "accuracy": 0.9276798825256976,
+  "macro avg": {
+    "precision": 0.9171785814593211,
+    "recall": 0.893859650242705,
+    "f1-score": 0.9022280576764234,
+    "support": 2724.0
+  },
+  "weighted avg": {
+    "precision": 0.9302176078562322,
+    "recall": 0.9276798825256976,
+    "f1-score": 0.9271423409849788,
+    "support": 2724.0
+  }
+}
