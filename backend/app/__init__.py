@@ -1,0 +1,3 @@
+"""
+CropTriage Backend Application Package
+"""
