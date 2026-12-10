@@ -13,7 +13,7 @@ import torch
 import torch.nn.functional as F
 
 from ml import config
-from ml.model import create_mobilenet_v3
+from ml.model import load_inference_model
 from ml.dataset import get_val_transforms
 
 
@@ -23,19 +23,19 @@ def predict(image_path: str):
         print(f"❌ Error: Image file '{image_path}' not found.")
         sys.exit(1)
 
-    # 1. Load classes and disease info
     with open(config.CLASSES_PATH, "r") as f:
         classes = json.load(f)
 
     with open(config.DISEASE_INFO_PATH, "r") as f:
         disease_info = json.load(f)
 
-    # 2. Load model
-    model = create_mobilenet_v3(num_classes=len(classes), pretrained=False)
-    model.load_state_dict(torch.load(config.MODEL_SAVE_PATH, map_location="cpu"))
-    model.eval()
+    model = load_inference_model(
+        num_classes=len(classes),
+        scripted_path=config.SCRIPTED_MODEL_PATH,
+        weights_path=config.MODEL_SAVE_PATH,
+        device="cpu",
+    )
 
-    # 3. Preprocess image
     transform = get_val_transforms()
     try:
         img = Image.open(img_file).convert("RGB")
@@ -45,14 +45,12 @@ def predict(image_path: str):
 
     tensor = transform(img).unsqueeze(0)
 
-    # 4. Measure inference latency
     t0 = time.perf_counter()
     with torch.no_grad():
         logits = model(tensor)
         probs = F.softmax(logits, dim=1)[0]
     latency_ms = (time.perf_counter() - t0) * 1000
 
-    # 5. Extract top 1 and top 3 predictions
     top3_vals, top3_indices = torch.topk(probs, 3)
     best_conf = top3_vals[0].item() * 100
     best_class = classes[top3_indices[0].item()]
@@ -61,7 +59,6 @@ def predict(image_path: str):
     display_name = info.get("display_name", best_class)
     urgency = info.get("urgency", "Unknown")
 
-    # 6. HCI Confidence Calibration
     if best_conf >= (config.HIGH_CONFIDENCE_THRESHOLD * 100):
         badge = "🟢 HIGH TRUST"
         action_msg = "Safe for direct agronomic intervention."
@@ -72,7 +69,6 @@ def predict(image_path: str):
         badge = "🔴 UNCERTAIN (SAFETY REFUSAL)"
         action_msg = "Confidence below 60%. Blind guess rejected. User should retake photo."
 
-    # 7. Print formatted diagnostic report
     print("\n" + "=" * 65)
     print("🌿 CROPTRIAGE: DIAGNOSTIC REPORT")
     print("=" * 65)

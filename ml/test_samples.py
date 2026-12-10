@@ -3,22 +3,19 @@ Verification script: tests the trained model on sample test leaves and benchmark
 """
 import time
 import json
-from pathlib import Path
 from PIL import Image
 import torch
 import torch.nn.functional as F
 
 from ml import config
-from ml.model import create_mobilenet_v3
+from ml.model import load_inference_model
 from ml.dataset import get_val_transforms
 
 
 def run_benchmark():
-    weights_path = config.MODEL_SAVE_PATH
     sample_dir = config.DATA_DIR / "sample_images"
-
-    if not weights_path.exists():
-        print(f"❌ Error: Weights not found at {weights_path}")
+    if not config.SCRIPTED_MODEL_PATH.exists() and not config.MODEL_SAVE_PATH.exists():
+        print(f"❌ Error: No weights found in {config.WEIGHTS_DIR}")
         return
 
     print("=" * 70)
@@ -31,22 +28,23 @@ def run_benchmark():
     with open(config.DISEASE_INFO_PATH, "r") as f:
         disease_info = json.load(f)
 
-    print(f"📁 Model Checkpoint: {weights_path.name}")
+    checkpoint_label = config.SCRIPTED_MODEL_PATH.name if config.SCRIPTED_MODEL_PATH.exists() else config.MODEL_SAVE_PATH.name
+    print(f"📁 Model Checkpoint: {checkpoint_label}")
     print(f"🎯 Classes Loaded: {len(classes)} disease categories")
-    print(f"⚡ Device: CPU (Local inference verification)")
+    print("⚡ Device: CPU (Local inference verification)")
     print("-" * 70)
 
-    # Load model
     t_load_start = time.perf_counter()
-    model = create_mobilenet_v3(num_classes=len(classes), pretrained=False)
-    model.load_state_dict(torch.load(weights_path, map_location="cpu"))
-    model.eval()
+    model = load_inference_model(
+        num_classes=len(classes),
+        scripted_path=config.SCRIPTED_MODEL_PATH,
+        weights_path=config.MODEL_SAVE_PATH,
+        device="cpu",
+    )
     t_load_ms = (time.perf_counter() - t_load_start) * 1000
     print(f"⏱️ Model cold load time: {t_load_ms:.1f} ms\n")
 
     transform = get_val_transforms()
-
-    # Find sample images
     image_files = sorted(list(sample_dir.glob("*.jpg")) + list(sample_dir.glob("*.png")) + list(sample_dir.glob("*.jpeg")))
     if not image_files:
         print(f"No sample images found in {sample_dir}")
@@ -56,7 +54,6 @@ def run_benchmark():
         img = Image.open(img_path).convert("RGB")
         tensor = transform(img).unsqueeze(0)
 
-        # Benchmark inference latency
         t0 = time.perf_counter()
         with torch.no_grad():
             logits = model(tensor)
@@ -70,7 +67,6 @@ def run_benchmark():
         display_name = info.get("display_name", class_name)
         urgency = info.get("urgency", "Unknown")
 
-        # HCI Triage State
         if confidence >= (config.HIGH_CONFIDENCE_THRESHOLD * 100):
             badge = "🟢 HIGH TRUST"
             action = "Direct diagnosis and immediate treatment intervention."
