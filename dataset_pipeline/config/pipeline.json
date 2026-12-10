@@ -1,0 +1,59 @@
+{
+  "seed": 42,
+  "split_ratios": {
+    "train": 0.70,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "allowed_crops": [
+    "Tomato",
+    "Potato",
+    "Wheat",
+    "Citrus",
+    "Chilli"
+  ],
+  "leaf_only": true,
+  "min_independent_groups_per_class": 40,
+  "min_side_px": 64,
+  "max_image_pixels": 50000000,
+  "phash_hamming_threshold": 5,
+  "exclude_melanose_if_under_threshold": true,
+  "split_deviation_warn_pp": 5.0,
+  "upload_visibility": "private",
+  "kaggle_dataset_title": "Five Crop Leaf Disease Classification",
+  "kaggle_dataset_slug": "five-crop-leaf-disease-classification",
+  "kaggle_username": "",
+  "jpeg_quality": 95,
+  "sources": {
+    "multi15_v1": {
+      "source_id": "multi15_v1",
+      "name": "15 Crop and 45 Disease and Healthy dataset (2026)",
+      "authors": "Anand Kumar Jain, Dr. Neeta Nain, Anadi Jain",
+      "url": "https://data.mendeley.com/datasets/8fr7grr73p/1",
+      "doi": "10.17632/8fr7grr73p.1",
+      "api_metadata_url": "https://data.mendeley.com/public-api/datasets/8fr7grr73p?version=1",
+      "api_files_url": "https://data.mendeley.com/public-api/datasets/8fr7grr73p/files?folder_id=root&version=1",
+      "archive_filename": "15 Crop 45 Disease and Healthy Leaf dataset.zip",
+      "expected_sha256": "18e29aaad5d615eb9bdefa075b2c105d8dd652ded4ddd0a3ab8e044822e90359",
+      "local_archive_path": "data/archives/15 Crop 45 Disease and Healthy Leaf dataset.zip",
+      "local_extracted_path": "data/raw/multi15_v1",
+      "license_short": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "citrus_pk_v1": {
+      "source_id": "citrus_pk_v1",
+      "name": "An Image Dataset of Citrus Fruit and Leaves for Detection and Classification of Diseases",
+      "authors": "Hafiz Tayyab Rauf, Basharat Ali Saleem, et al.",
+      "url": "https://data.mendeley.com/datasets/3f83gxmv57/1",
+      "doi": "10.17632/3f83gxmv57.1",
+      "api_metadata_url": "https://data.mendeley.com/public-api/datasets/3f83gxmv57?version=1",
+      "api_files_url": "https://data.mendeley.com/public-api/datasets/3f83gxmv57/files?folder_id=root&version=1",
+      "archive_filename": "An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases.zip",
+      "expected_sha256": null,
+      "local_archive_path": "data/archives/An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases.zip",
+      "local_extracted_path": "data/raw/citrus_pk_v1",
+      "license_short": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  }
+}

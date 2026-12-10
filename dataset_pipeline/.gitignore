@@ -1,0 +1,22 @@
+# Environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Large data, archives, run outputs, trained checkpoints & upload staging
+data/
+models/
+/reports/
+*.zip
+*.tar
+*.tar.gz
+*.pth
+*.pt
+*.onnx
+*.ckpt
+
+# Credentials
+kaggle.json
+access_token
+.env
