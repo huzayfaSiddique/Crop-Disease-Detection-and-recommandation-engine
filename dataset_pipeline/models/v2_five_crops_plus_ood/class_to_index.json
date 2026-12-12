@@ -1,0 +1,18 @@
+{
+  "Chilli___Healthy": 0,
+  "Chilli___White_Spot": 1,
+  "Citrus___Black_Spot": 2,
+  "Citrus___Canker": 3,
+  "Citrus___Greening": 4,
+  "Citrus___Healthy": 5,
+  "Out_of_Scope___Non_Leaf_or_Unsupported": 6,
+  "Potato___Early_Blight": 7,
+  "Potato___Healthy": 8,
+  "Potato___Late_Blight": 9,
+  "Tomato___Healthy": 10,
+  "Tomato___Leaf_Blight": 11,
+  "Tomato___Septoria_Leaf_Spot": 12,
+  "Wheat___Brown_Rust": 13,
+  "Wheat___Healthy": 14,
+  "Wheat___Yellow_Rust": 15
+}

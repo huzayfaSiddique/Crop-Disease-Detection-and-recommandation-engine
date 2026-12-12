@@ -65,13 +65,18 @@ def validate_run(
     if class_to_index != expected_map:
         errors.append("class_to_index.json does not match zero-based sorted order of class_names.json.")
 
-    # 2. Check crop coverage (all 5 allowed crops, no extra, healthy + disease per crop)
+    # 2. Check crop coverage (all 5 allowed crops, no extra, healthy + disease per crop, plus OOD class if configured)
     allowed_crops = set(cfg["allowed_crops"])
+    ood_class_name = cfg.get("ood_class_name")
+    ood_seen = False
     seen_crops: Set[str] = set()
     crop_has_healthy: Dict[str, bool] = defaultdict(bool)
     crop_has_disease: Dict[str, bool] = defaultdict(bool)
 
     for c in class_names:
+        if ood_class_name and c == ood_class_name:
+            ood_seen = True
+            continue
         if "___" not in c:
             errors.append(f"Invalid canonical class name (missing '___'): {c}")
             continue
@@ -86,6 +91,8 @@ def validate_run(
 
     if seen_crops != allowed_crops:
         errors.append(f"Crop mismatch: expected {sorted(allowed_crops)}, got {sorted(seen_crops)}")
+    if ood_class_name and not ood_seen:
+        errors.append(f"Configured OOD class '{ood_class_name}' is missing from class_names.json.")
     for crop in sorted(allowed_crops):
         if not crop_has_healthy[crop]:
             errors.append(f"Crop '{crop}' is missing a Healthy class.")
@@ -230,7 +237,11 @@ def validate_run(
             if mr["decision"].strip().lower() == "include":
                 if not mr["crop"].strip() or not mr["disease"].strip():
                     errors.append(f"Unresolved label in included mapping row: {mr}")
-                if mr["organ"].strip().lower() != "leaf":
+                cls_lbl = f"{mr['crop'].strip()}___{mr['disease'].strip()}"
+                if ood_class_name and cls_lbl == ood_class_name:
+                    if mr["organ"].strip().lower() not in ("leaf", "non_leaf_or_unsupported"):
+                        errors.append(f"Invalid organ for included OOD row: {mr}")
+                elif mr["organ"].strip().lower() != "leaf":
                     errors.append(f"Non-leaf included in mapping: {mr}")
 
     # 6. Check split ratio deviations
@@ -272,11 +283,12 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    reports_dir = PIPELINE_DIR / cfg.get("reports_subdir", "reports")
     run_dir = args.run_dir
     if run_dir is None:
-        latest_p = PIPELINE_DIR / "reports" / "latest_run.json"
+        latest_p = reports_dir / "latest_run.json"
         if not latest_p.exists():
-            raise FileNotFoundError("No latest_run.json found; specify --run-dir explicitly.")
+            raise FileNotFoundError(f"No latest_run.json found in {reports_dir}; specify --run-dir explicitly.")
         run_dir = Path(json.loads(latest_p.read_text(encoding="utf-8"))["run_dir"])
 
     report = validate_run(
@@ -288,7 +300,7 @@ def main() -> int:
         accept_split_deviation=args.accept_split_deviation,
     )
 
-    out_path = PIPELINE_DIR / "reports" / "validation_report.json"
+    out_path = reports_dir / "validation_report.json"
     atomic_write_json(out_path, report)
     print(f"📋 Validation report written: {out_path}")
     print(f"   Passed: {report['passed']} | Total images: {report['total_images']} | Classes: {report['num_classes']}")

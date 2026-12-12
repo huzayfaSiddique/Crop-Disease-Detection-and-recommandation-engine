@@ -43,12 +43,23 @@ def build_attribution_md(cfg: Dict[str, Any], source_inv: Dict[str, Any]) -> str
         "- **Associated Article**: https://doi.org/10.1016/j.dib.2019.104340 (Data in Brief, 2019; links to v2 while v1 was selected per project specification).",
         f"- **License**: {cpk['license_short']} ({cpk['license_url']})",
         "- **Region**: Sargodha, Punjab, Pakistan.",
+    ]
+    if cfg.get("ood_class_name"):
+        lines.extend([
+            "",
+            f"### 3. `{cfg['ood_class_name']}` Negative / Out-of-Scope Pool",
+            "- **Citrus Fruits (`citrus_pk_v1/Citrus/Fruits/*`)**: Excluded fruit images repurposed strictly into the `Out_of_Scope` negative class.",
+            "- **Unsupported Crops (`multi15_v1`)**: Sampled leaves from excluded crops (`Cashew`, `Cassava`, `Cotton`, `Grape`, `Groundnut`, `Maize`, `Papaya`, `Rice`, `Soyabean`, `Sugarcane`).",
+            "- **Everyday Non-Plant Objects (`Imagenette2-160`, Fast.ai / ImageNet public subset)**: Sampled everyday non-plant object photographs.",
+            "- **Synthetic Graphic/UI Patterns**: Procedurally generated geometric/UI/grid cards to deter logo/screenshot false accepts.",
+        ])
+    lines.extend([
         "",
         "## Modifications Applied in This Derived Dataset",
         "- Filtered strictly to five crops (`Tomato`, `Potato`, `Wheat`, `Citrus`, `Chilli`) and leaf photographs only (excluded all fruit folders, non-selected crops, and non-image files).",
         "- Normalized class labels into `Crop___Disease_Name` format, decoded RGB pixels, stripped EXIF/GPS metadata, deduplicated globally via SHA-256 and 64-bit pHash clustering, and quarantined conflicting duplicates.",
         "- Partitioned into leakage-aware 70/15/15 train/validation/test splits keeping visual/sibling groups intact.",
-    ]
+    ])
     return "\n".join(lines) + "\n"
 
 
@@ -107,8 +118,9 @@ def package_for_kaggle(
     quality = json.loads(quality_summary_path.read_text(encoding="utf-8"))
     source_inv = json.loads(source_inventory_path.read_text(encoding="utf-8")) if source_inventory_path.exists() else {}
 
-    out_dir = PIPELINE_DIR / "data" / "kaggle_upload"
-    staging = PIPELINE_DIR / "data" / ".staging_kaggle_upload"
+    out_rel = cfg.get("kaggle_upload_dir", "data/kaggle_upload")
+    out_dir = PIPELINE_DIR / out_rel
+    staging = PIPELINE_DIR / "data" / f".staging_{Path(out_rel).name}"
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True, exist_ok=True)
@@ -187,18 +199,19 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    reports_dir = PIPELINE_DIR / cfg.get("reports_subdir", "reports")
     run_dir = args.run_dir
     if run_dir is None:
-        latest_p = PIPELINE_DIR / "reports" / "latest_run.json"
+        latest_p = reports_dir / "latest_run.json"
         if not latest_p.exists():
-            raise FileNotFoundError("No latest_run.json found; run build_dataset.py and validate_dataset.py first.")
+            raise FileNotFoundError(f"No latest_run.json found in {reports_dir}; run build_dataset.py and validate_dataset.py first.")
         run_dir = Path(json.loads(latest_p.read_text(encoding="utf-8"))["run_dir"])
 
     out_dir = package_for_kaggle(
         cfg,
         run_dir=run_dir,
-        validation_report_path=PIPELINE_DIR / "reports" / "validation_report.json",
-        quality_summary_path=PIPELINE_DIR / "reports" / "quality_summary.json",
+        validation_report_path=reports_dir / "validation_report.json",
+        quality_summary_path=reports_dir / "quality_summary.json",
         source_inventory_path=PIPELINE_DIR / "reports" / "source_inventory.json",
     )
 

@@ -1,0 +1,61 @@
+source_id,raw_class_path,crop,disease,organ,decision,reason
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Cashew leaf miner,Cashew,Cashew leaf miner,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Cashew red rust,Cashew,Cashew red rust,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Cassava brown spot,Cassava,Cassava brown spot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Cassava mosaic,Cassava,Cassava mosaic,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Chili Healthy Leaf,Chilli,Healthy,leaf,include,Verified chilli healthy leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Chilli Nutrition Deficiency,Chilli,Nutrition_Deficiency,leaf,exclude,Nutrient deficiency label requires user approval to expand disease scope
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Chilli White spot,Chilli,White_Spot,leaf,include,Verified chilli white spot leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Citrus Black spot,Citrus,Black_Spot,mixed_fruit_leaf,exclude,Contaminated with fruit/diagram photos while leaves duplicate citrus_pk_v1
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Citrus Healthy,Citrus,Healthy,mixed_fruit_leaf,exclude,Contaminated with fruit/tree photos while leaves duplicate citrus_pk_v1
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Citrus canker,Citrus,Canker,mixed_fruit_leaf,exclude,Contaminated with fruit/diagram photos while leaves duplicate citrus_pk_v1
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Cotton Bacterial Blight,Cotton,Cotton Bacterial Blight,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Cotton Curl Virus,Cotton,Cotton Curl Virus,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Cotton Healthy Leaf,Cotton,Cotton Healthy Leaf,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Grape___Black_rot,Grapes,Black_rot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Grape___Leaf_blight,Grapes,Leaf_blight,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Grape___healthy,Grapes,healthy,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Ground healthy leaf,Groundnut,Ground healthy leaf,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Ground late leaf spot,Groundnut,Ground late leaf spot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Ground nutrition deficiency,Groundnut,Ground nutrition deficiency,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Maize leaf spot,Maize,Maize leaf spot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Maize streak virus,Maize,Maize streak virus,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Papaya BacterialSpot,Papaya,Papaya BacterialSpot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Papaya Healthy,Papaya,Papaya Healthy,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Papaya RingSpot,Papaya,Papaya RingSpot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Potato Early_Blight,Potato,Early_Blight,leaf,include,Verified potato early blight leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Potato Healthy,Potato,Healthy,leaf,include,Verified potato healthy leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Potato Late_Blight,Potato,Late_Blight,leaf,include,Verified potato late blight leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Rice___Brown_Spot,Rice,Brown_Spot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Rice___Healthy,Rice,Healthy,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Rice___Leaf_Blast,Rice,Leaf_Blast,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Soyabean Caterpillar,Soyabean,Soyabean Caterpillar,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Soyabean Diabrotica speciosa,Soyabean,Soyabean Diabrotica speciosa,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Soyabean Healthy,Soyabean,Soyabean Healthy,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Sugarcane Brown Spot,Sugarcane,Sugarcane Brown Spot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Sugarcane Grassy shoot,Sugarcane,Sugarcane Grassy shoot,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Sugarcane Healthy Leaves,Sugarcane,Sugarcane Healthy Leaves,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Wheat___Brown_Rust,Wheat,Brown_Rust,leaf,include,Verified wheat brown rust leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Wheat___Healthy,Wheat,Healthy,leaf,include,Verified wheat healthy leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/Wheat___Yellow_Rust,Wheat,Yellow_Rust,leaf,include,Verified wheat yellow rust leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/healthy_cashew,Cashew,healthy_cashew,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/healthy_cassava,Cassava,healthy_cassava,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/healthy_maize,Maize,healthy_maize,leaf,exclude,"Crop outside five-crop allowlist (Tomato, Potato, Wheat, Citrus, Chilli)"
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/healthy_tomato,Tomato,Healthy,leaf,include,Verified tomato healthy leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/leaf blight_tomato,Tomato,Leaf_Blight,leaf,include,Verified tomato leaf blight leaf photos
+multi15_v1,15 Crop 45 Disease and Healthy Leaf dataset/septoria leaf spot_tomato,Tomato,Septoria_Leaf_Spot,leaf,include,Verified tomato septoria leaf spot leaf photos
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset,Citrus,,archive_wrapper,exclude,Nested Citrus.zip wrapper directory
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Fruits/Black spot,Citrus,Black spot,fruit,exclude,Citrus fruit folder excluded per leaf-only requirement
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Fruits/Canker,Citrus,Canker,fruit,exclude,Citrus fruit folder excluded per leaf-only requirement
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Fruits/Greening,Citrus,Greening,fruit,exclude,Citrus fruit folder excluded per leaf-only requirement
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Fruits/Scab,Citrus,Scab,fruit,exclude,Citrus fruit folder excluded per leaf-only requirement
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Fruits/healthy,Citrus,healthy,fruit,exclude,Citrus fruit folder excluded per leaf-only requirement
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Leaves/Black spot,Citrus,Black_Spot,leaf,include,Verified Pakistani citrus leaf photos
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Leaves/Melanose,Citrus,Melanose,leaf,include,Candidate leaf class subject to min_independent_groups_per_class=40 gate
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Leaves/canker,Citrus,Canker,leaf,include,Verified Pakistani citrus leaf photos
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Leaves/greening,Citrus,Greening,leaf,include,Verified Pakistani citrus leaf photos
+citrus_pk_v1,An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases/Citrus Plant Dataset/Citrus/Citrus/Leaves/healthy,Citrus,Healthy,leaf,include,Verified Pakistani citrus leaf photos
+ood_pool_v2,fruits,Out_of_Scope,Non_Leaf_or_Unsupported,non_leaf_or_unsupported,include,Excluded citrus fruit photos repurposed as OOD negative class
+ood_pool_v2,unsupported_crops,Out_of_Scope,Non_Leaf_or_Unsupported,non_leaf_or_unsupported,include,Sampled unsupported crop leaves outside the 5 supported crops
+ood_pool_v2,everyday_objects,Out_of_Scope,Non_Leaf_or_Unsupported,non_leaf_or_unsupported,include,Everyday non-plant photos sampled from Imagenette2-160
+ood_pool_v2,synthetic_graphics,Out_of_Scope,Non_Leaf_or_Unsupported,non_leaf_or_unsupported,include,Synthetic graphic/UI/card textures to reduce logo/screenshot overconfidence

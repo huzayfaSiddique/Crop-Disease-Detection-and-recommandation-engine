@@ -225,3 +225,47 @@ def test_end_to_end_synthetic_cleaning_dedup_splits_and_packaging(synthetic_env)
     assert (pkg_dir / "checksums.sha256").exists()
     assert (pkg_dir / "ATTRIBUTION.md").exists()
     assert (pkg_dir / "dataset_card.md").exists()
+
+
+def test_v2_ood_class_supported(synthetic_env):
+    cfg, mapping_path, pipe_dir = synthetic_env
+    ood_root = pipe_dir.parent / "raw_ood"
+    for i in range(5):
+        _save_synthetic_leaf(ood_root / "objects" / f"obj_{i}.jpg", (10, 10, 200), 700 + i)
+
+    cfg["ood_class_name"] = "Out_of_Scope___Non_Leaf_or_Unsupported"
+    cfg["kaggle_upload_dir"] = "data/kaggle_upload_v2"
+    cfg["reports_subdir"] = "reports/v2_ood"
+    cfg["sources"]["ood_pool_v2"] = {
+        "source_id": "ood_pool_v2",
+        "name": "OOD",
+        "authors": "Test",
+        "url": "https://example.org/ood",
+        "doi": "N/A",
+        "local_extracted_path": str(ood_root),
+        "license_short": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    }
+
+    rows = list(csv.DictReader(open(mapping_path, encoding="utf-8")))
+    rows.append({
+        "source_id": "ood_pool_v2",
+        "raw_class_path": "objects",
+        "crop": "Out_of_Scope",
+        "disease": "Non_Leaf_or_Unsupported",
+        "organ": "non_leaf_or_unsupported",
+        "decision": "include",
+        "reason": "synthetic ood test",
+    })
+    v2_map = pipe_dir / "config" / "label_mapping_v2.csv"
+    with open(v2_map, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["source_id", "raw_class_path", "crop", "disease", "organ", "decision", "reason"])
+        w.writeheader()
+        w.writerows(rows)
+
+    run_v2 = build_dataset(cfg, v2_map, run_id="test_v2_ood")
+    report = validate_run(cfg, run_v2, v2_map)
+    assert report["passed"] is True, f"v2 OOD validation failed: {report['errors']}"
+    classes = json.loads((run_v2 / "class_names.json").read_text(encoding="utf-8"))
+    assert "Out_of_Scope___Non_Leaf_or_Unsupported" in classes
+

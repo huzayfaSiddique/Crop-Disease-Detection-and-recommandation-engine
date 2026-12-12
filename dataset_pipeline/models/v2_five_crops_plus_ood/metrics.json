@@ -1,0 +1,168 @@
+{
+  "overall_accuracy": 0.9671,
+  "balanced_accuracy": 0.9687,
+  "macro_precision": 0.9739,
+  "macro_recall": 0.9687,
+  "macro_f1": 0.9709,
+  "weighted_f1": 0.967,
+  "in_dist_leaf_only_accuracy": 0.9646,
+  "ood_metrics": {
+    "ood_test_support": 156,
+    "ood_class_precision_recall_accuracy": 0.9936,
+    "ood_total_rejection_rate": 0.9936,
+    "in_dist_leaf_false_rejection_rate": 0.0432
+  },
+  "rejection_threshold_from_val": 0.8,
+  "per_crop_metrics": {
+    "Chilli": {
+      "support": 96,
+      "crop_accuracy": 1.0,
+      "joint_disease_accuracy": 1.0
+    },
+    "Citrus": {
+      "support": 91,
+      "crop_accuracy": 1.0,
+      "joint_disease_accuracy": 0.9451
+    },
+    "Potato": {
+      "support": 481,
+      "crop_accuracy": 1.0,
+      "joint_disease_accuracy": 0.9938
+    },
+    "Tomato": {
+      "support": 612,
+      "crop_accuracy": 1.0,
+      "joint_disease_accuracy": 0.9183
+    },
+    "Wheat": {
+      "support": 388,
+      "crop_accuracy": 0.9974,
+      "joint_disease_accuracy": 0.9974
+    }
+  },
+  "per_source_metrics": {
+    "citrus_pk_v1": {
+      "support": 91,
+      "accuracy": 0.9451
+    },
+    "multi15_v1": {
+      "support": 1577,
+      "accuracy": 0.9658
+    },
+    "ood_pool_v2": {
+      "support": 156,
+      "accuracy": 0.9936
+    }
+  },
+  "per_class": {
+    "Chilli___Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 67.0
+    },
+    "Chilli___White_Spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 29.0
+    },
+    "Citrus___Black_Spot": {
+      "precision": 0.9230769230769231,
+      "recall": 0.9230769230769231,
+      "f1-score": 0.9230769230769231,
+      "support": 26.0
+    },
+    "Citrus___Canker": {
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1-score": 0.9795918367346939,
+      "support": 25.0
+    },
+    "Citrus___Greening": {
+      "precision": 0.9090909090909091,
+      "recall": 0.967741935483871,
+      "f1-score": 0.9375,
+      "support": 31.0
+    },
+    "Citrus___Healthy": {
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.9411764705882353,
+      "support": 9.0
+    },
+    "Out_of_Scope___Non_Leaf_or_Unsupported": {
+      "precision": 0.9935897435897436,
+      "recall": 0.9935897435897436,
+      "f1-score": 0.9935897435897436,
+      "support": 156.0
+    },
+    "Potato___Early_Blight": {
+      "precision": 0.9897435897435898,
+      "recall": 1.0,
+      "f1-score": 0.9948453608247423,
+      "support": 193.0
+    },
+    "Potato___Healthy": {
+      "precision": 0.9917355371900827,
+      "recall": 1.0,
+      "f1-score": 0.995850622406639,
+      "support": 120.0
+    },
+    "Potato___Late_Blight": {
+      "precision": 1.0,
+      "recall": 0.9821428571428571,
+      "f1-score": 0.990990990990991,
+      "support": 168.0
+    },
+    "Tomato___Healthy": {
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1-score": 0.9803921568627451,
+      "support": 75.0
+    },
+    "Tomato___Leaf_Blight": {
+      "precision": 0.8936170212765957,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.875,
+      "support": 196.0
+    },
+    "Tomato___Septoria_Leaf_Spot": {
+      "precision": 0.9193083573487032,
+      "recall": 0.9354838709677419,
+      "f1-score": 0.9273255813953488,
+      "support": 341.0
+    },
+    "Wheat___Brown_Rust": {
+      "precision": 1.0,
+      "recall": 0.9906542056074766,
+      "f1-score": 0.9953051643192489,
+      "support": 107.0
+    },
+    "Wheat___Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 162.0
+    },
+    "Wheat___Yellow_Rust": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 119.0
+    },
+    "accuracy": 0.9671052631578947,
+    "macro avg": {
+      "precision": 0.973856283928438,
+      "recall": 0.9686700801187724,
+      "f1-score": 0.9709153031743318,
+      "support": 1824.0
+    },
+    "weighted avg": {
+      "precision": 0.9670828213303981,
+      "recall": 0.9671052631578947,
+      "f1-score": 0.9669746094138155,
+      "support": 1824.0
+    }
+  }
+}

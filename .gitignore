@@ -11,6 +11,7 @@ env/
 # PyTorch / Machine Learning weights & data
 *.pth
 *.pt
+!dataset_pipeline/models/v2_five_crops_plus_ood/model_scripted.pt
 *.onnx
 *.zip
 dataset/
@@ -21,4 +22,3 @@ ml/data/processed/
 .vscode/
 .idea/
 .DS_Store
-docs/

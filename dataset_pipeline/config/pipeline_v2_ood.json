@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "split_ratios": {
+    "train": 0.70,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "allowed_crops": [
+    "Tomato",
+    "Potato",
+    "Wheat",
+    "Citrus",
+    "Chilli"
+  ],
+  "ood_class_name": "Out_of_Scope___Non_Leaf_or_Unsupported",
+  "leaf_only": true,
+  "min_independent_groups_per_class": 40,
+  "min_side_px": 64,
+  "max_image_pixels": 50000000,
+  "phash_hamming_threshold": 5,
+  "exclude_melanose_if_under_threshold": true,
+  "split_deviation_warn_pp": 5.0,
+  "upload_visibility": "private",
+  "kaggle_dataset_title": "Five Crop Leaf Disease Classification v2 (With OOD)",
+  "kaggle_dataset_slug": "five-crop-leaf-disease-classification-v2",
+  "kaggle_username": "",
+  "kaggle_upload_dir": "data/kaggle_upload_v2",
+  "reports_subdir": "reports/v2_ood",
+  "jpeg_quality": 95,
+  "sources": {
+    "multi15_v1": {
+      "source_id": "multi15_v1",
+      "name": "15 Crop and 45 Disease and Healthy dataset (2026)",
+      "authors": "Anand Kumar Jain, Dr. Neeta Nain, Anadi Jain",
+      "url": "https://data.mendeley.com/datasets/8fr7grr73p/1",
+      "doi": "10.17632/8fr7grr73p.1",
+      "local_archive_path": "/home/huzayfa/HCI_project/dataset_pipeline/data/archives/15 Crop 45 Disease and Healthy Leaf dataset.zip",
+      "local_extracted_path": "/home/huzayfa/HCI_project/dataset_pipeline/data/raw/multi15_v1",
+      "license_short": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "citrus_pk_v1": {
+      "source_id": "citrus_pk_v1",
+      "name": "An Image Dataset of Citrus Fruit and Leaves for Detection and Classification of Diseases",
+      "authors": "Hafiz Tayyab Rauf, Basharat Ali Saleem, et al.",
+      "url": "https://data.mendeley.com/datasets/3f83gxmv57/1",
+      "doi": "10.17632/3f83gxmv57.1",
+      "local_archive_path": "/home/huzayfa/Downloads/An Image Dataset of  Citrus Fruit and Leaves for Detection and Classification of Diseases.zip",
+      "local_extracted_path": "/home/huzayfa/HCI_project/dataset_pipeline/data/raw/citrus_pk_v1",
+      "license_short": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ood_pool_v2": {
+      "source_id": "ood_pool_v2",
+      "name": "Curated Out-of-Scope Negative Pool (Citrus Fruits, Excluded Crops, Imagenette2-160, Synthetic Graphics)",
+      "authors": "Derived from citrus_pk_v1 Fruits, multi15_v1 Excluded Crops, Fast.ai Imagenette2-160, and synthetic patterns",
+      "url": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz",
+      "doi": "N/A",
+      "local_archive_path": "/home/huzayfa/HCI_project/dataset_pipeline/data/archives/imagenette2-160.tgz",
+      "local_extracted_path": "/home/huzayfa/HCI_project/dataset_pipeline/data/raw/ood_pool_v2",
+      "license_short": "Mixed (Private Research Only)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  }
+}

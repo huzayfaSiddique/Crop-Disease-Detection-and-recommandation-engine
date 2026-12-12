@@ -5,14 +5,27 @@ __pycache__/
 .pytest_cache/
 
 # Large data, archives, run outputs, trained checkpoints & upload staging
-data/
-models/
+data/*
+!data/internet_stress_test_20/
+models/*
+!models/v2_five_crops_plus_ood/
+models/v2_five_crops_plus_ood/*
+!models/v2_five_crops_plus_ood/class_names.json
+!models/v2_five_crops_plus_ood/class_to_index.json
+!models/v2_five_crops_plus_ood/preprocessing_config.json
+!models/v2_five_crops_plus_ood/metrics.json
+!models/v2_five_crops_plus_ood/per_class_metrics.csv
+!models/v2_five_crops_plus_ood/run_metadata.json
+!models/v2_five_crops_plus_ood/confusion_matrix.png
+!models/v2_five_crops_plus_ood/training_curves.png
+!models/v2_five_crops_plus_ood/training_history.csv
 /reports/
 *.zip
 *.tar
 *.tar.gz
 *.pth
 *.pt
+!models/v2_five_crops_plus_ood/model_scripted.pt
 *.onnx
 *.ckpt
 

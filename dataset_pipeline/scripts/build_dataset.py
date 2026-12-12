@@ -238,6 +238,7 @@ def build_dataset(
     mapping_path: Path,
     run_id: Optional[str] = None,
     min_groups_override: Optional[int] = None,
+    reports_dir_override: Optional[Path] = None,
 ) -> Path:
     seed = int(cfg["seed"])
     min_side_px = int(cfg["min_side_px"])
@@ -245,6 +246,7 @@ def build_dataset(
     hamming_thresh = int(cfg["phash_hamming_threshold"])
     min_groups = int(min_groups_override if min_groups_override is not None else cfg["min_independent_groups_per_class"])
     allowed_crops = set(cfg["allowed_crops"])
+    ood_class_name: Optional[str] = cfg.get("ood_class_name")
     jpeg_quality = int(cfg.get("jpeg_quality", 95))
 
     mapping_rows = load_label_mapping(mapping_path)
@@ -255,7 +257,7 @@ def build_dataset(
         shutil.rmtree(staging_dir)
     staging_dir.mkdir(parents=True, exist_ok=True)
 
-    reports_dir = PIPELINE_DIR / "reports"
+    reports_dir = reports_dir_override or (PIPELINE_DIR / cfg.get("reports_subdir", "reports"))
     reports_dir.mkdir(parents=True, exist_ok=True)
 
     excluded_rows: List[Dict[str, Any]] = []
@@ -289,12 +291,15 @@ def build_dataset(
                 })
             continue
 
-        if crop not in allowed_crops:
-            raise ValueError(f"Mapping includes disallowed crop '{crop}' at {sid}:{rel_dir}")
-        if cfg.get("leaf_only", True) and organ != "leaf":
-            raise ValueError(f"Mapping includes non-leaf organ '{organ}' at {sid}:{rel_dir}")
-
         canonical_class = f"{crop}___{disease}"
+        is_ood_row = bool(ood_class_name and canonical_class == ood_class_name)
+        if not is_ood_row:
+            if crop not in allowed_crops:
+                raise ValueError(f"Mapping includes disallowed crop '{crop}' at {sid}:{rel_dir}")
+            if cfg.get("leaf_only", True) and organ != "leaf":
+                raise ValueError(f"Mapping includes non-leaf organ '{organ}' at {sid}:{rel_dir}")
+        elif organ not in ("leaf", "non_leaf_or_unsupported"):
+            raise ValueError(f"OOD mapping row has invalid organ '{organ}' at {sid}:{rel_dir}")
         split_hint = ""
         for part in Path(rel_dir).parts:
             if part.lower() in {"train", "training", "val", "valid", "validation", "test", "testing"}:
@@ -603,10 +608,14 @@ def build_dataset(
             "status": status_str,
         })
 
-    # Verify all 5 crops have healthy + at least 1 disease class
+    # Verify all 5 crops have healthy + at least 1 disease class (and OOD class if configured)
     crop_health_ok: Dict[str, bool] = {c: False for c in allowed_crops}
     crop_disease_ok: Dict[str, bool] = {c: False for c in allowed_crops}
+    ood_included = False
     for cls_name in included_classes:
+        if ood_class_name and cls_name == ood_class_name:
+            ood_included = True
+            continue
         crop, disease = cls_name.split("___", 1)
         if disease.lower() == "healthy":
             crop_health_ok[crop] = True
@@ -616,6 +625,8 @@ def build_dataset(
     missing_gaps = [
         c for c in sorted(allowed_crops) if not (crop_health_ok[c] and crop_disease_ok[c])
     ]
+    if ood_class_name and not ood_included:
+        missing_gaps.append(ood_class_name)
     if missing_gaps:
         # Write diagnostic reports before failing cleanly
         _write_build_reports(
@@ -765,7 +776,7 @@ def build_dataset(
     if run_dir.exists():
         shutil.rmtree(run_dir)
     os.replace(staging_dir, run_dir)
-    atomic_write_json(PIPELINE_DIR / "reports" / "latest_run.json", {"run_id": rid, "run_dir": str(run_dir)})
+    atomic_write_json(reports_dir / "latest_run.json", {"run_id": rid, "run_dir": str(run_dir)})
     print(f"✅ Dataset built at: {run_dir} ({total_retained} images across {len(sorted_classes)} classes)")
     return run_dir
 

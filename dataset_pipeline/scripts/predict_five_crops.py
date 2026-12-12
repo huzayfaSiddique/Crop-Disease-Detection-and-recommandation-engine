@@ -77,12 +77,13 @@ def predict_image(
     top1_class = class_names[idxs[0].item()]
     crop, disease = top1_class.split("___", 1)
 
-    status = "ACCEPTED" if top1_conf >= rejection_threshold else "Uncertain / unsupported"
+    is_ood_class = top1_class.startswith("Out_of_Scope___")
+    status = "ACCEPTED" if (not is_ood_class and top1_conf >= rejection_threshold) else "Uncertain / unsupported"
     return {
         "image": image_path.name,
         "status": status,
         "crop": crop if status == "ACCEPTED" else "Uncertain",
-        "disease": disease if status == "ACCEPTED" else "Unsupported or ambiguous image",
+        "disease": disease if status == "ACCEPTED" else "Unsupported or non-leaf image",
         "raw_top1_class": top1_class,
         "confidence": round(top1_conf, 4),
         "latency_ms": round(latency_ms, 2),
