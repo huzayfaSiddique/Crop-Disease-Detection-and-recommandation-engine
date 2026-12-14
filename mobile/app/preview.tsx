@@ -36,7 +36,7 @@ export default function Preview() {
         <Notice>
           {mode === 'mock'
             ? 'Demo mode · Analysis will show a simulated result. Your photo stays on this device.'
-            : 'Analyze leaf sends this photo to the scan service. The model checks the crop automatically.'}
+            : 'Analyze leaf sends this photo to the scan service to check for a possible match.'}
         </Notice>
         <Action
           label="Analyze leaf"

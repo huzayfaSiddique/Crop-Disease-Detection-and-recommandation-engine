@@ -24,7 +24,7 @@ export default function Home() {
         {'Check your\ncrop leaves'}
       </Text>
       <Text style={[type.body, styles.intro]}>
-        Use a photo to look for signs of disease.
+        Scan a leaf for signs of disease. No crop selection needed.
       </Text>
       <View style={styles.actions}>
         <PhotoActions />
@@ -36,7 +36,7 @@ export default function Home() {
         />
       </View>
       <Text accessibilityRole="header" style={[type.section, styles.heading]}>
-        Supported crops
+        Browse diseases by crop
       </Text>
       {crops.map((crop) => (
         <CropRow
