@@ -22,3 +22,10 @@ ml/data/processed/
 .vscode/
 .idea/
 .DS_Store
+
+# Personal CropTriage development workflow
+/.croptriage/
+/AGENTS.md
+/.agents/skills/croptriage-ui/
+/.agents/skills/croptriage-testing/
+/.agents/skills/croptriage-review/

@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "CropTriage",
+    "slug": "croptriage",
+    "version": "0.1.0",
+    "scheme": "croptriage",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take a photo of one leaf for CropTriage.",
+          "photosPermission": "Select a leaf photo for CropTriage.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}
