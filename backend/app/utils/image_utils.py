@@ -3,23 +3,10 @@ Multi-layer secure image validation and preprocessing utility.
 Protects against double-extension attacks (shell.php.jpg), fake headers, and corrupted files.
 """
 import io
-from pathlib import Path
-from typing import Tuple
 from PIL import Image
-import torch
-from torchvision import transforms
 from fastapi import HTTPException, status, UploadFile
 
 from backend.app import config
-
-
-# In-memory preprocessing transforms matching PyTorch ImageNet standards
-TRANSFORM = transforms.Compose([
-    transforms.Resize((256, 256)),
-    transforms.CenterCrop(config.IMAGE_SIZE),
-    transforms.ToTensor(),
-    transforms.Normalize(mean=config.IMAGENET_MEAN, std=config.IMAGENET_STD)
-])
 
 
 def validate_filename_security(filename: str) -> None:
@@ -91,24 +78,17 @@ def validate_magic_bytes(header: bytes) -> str:
     )
 
 
-async def process_and_validate_image(file: UploadFile) -> Tuple[torch.Tensor, str]:
-    """
-    Complete defensive validation pipeline:
-    1. Checks filename security (double extension defense).
-    2. Reads in-memory bytes and checks max size limit.
-    3. Validates raw magic byte signatures.
-    4. Executes deep Pillow raster decode (detects polyglots & corrupted files).
-    5. Returns PyTorch input tensor [1, 3, 224, 224].
-    """
+def process_and_validate_image(file: UploadFile) -> io.BytesIO:
+    """Validate the upload without transforming or re-encoding it."""
     # 1. Filename checks
     validate_filename_security(file.filename or "")
 
     # 2. Read in-memory bytes
-    contents = await file.read()
+    contents = file.file.read(config.MAX_FILE_SIZE_BYTES + 1)
     if len(contents) > config.MAX_FILE_SIZE_BYTES:
         raise HTTPException(
-            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
-            detail=f"File exceeds maximum allowed size of {config.MAX_FILE_SIZE_BYTES / (1024 * 1024):.0f} MB."
+            status_code=413,
+            detail=f"File exceeds maximum allowed size of {config.MAX_FILE_SIZE_BYTES // (1024 * 1024)} MiB."
         )
 
     if len(contents) == 0:
@@ -118,22 +98,24 @@ async def process_and_validate_image(file: UploadFile) -> Tuple[torch.Tensor, st
         )
 
     # 3. Magic byte signature check
-    validate_magic_bytes(contents[:16])
+    fmt = validate_magic_bytes(contents[:16])
+    extension = file.filename.lower().rsplit(".", 1)[-1]
+    if extension == "jpg":
+        extension = "jpeg"
+    if file.content_type != f"image/{fmt.lower()}" or extension != fmt.lower():
+        raise HTTPException(415, "Image type does not match the uploaded file.")
 
     # 4. Deep Pillow decoding
     try:
-        # First verify container integrity
-        img_verify = Image.open(io.BytesIO(contents))
-        img_verify.verify()
-
-        # Re-open and convert to RGB pixels
-        img = Image.open(io.BytesIO(contents)).convert("RGB")
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Corrupted or invalid image container: Unable to decode pixel raster ({str(e)})."
-        )
-
-    # 5. Transform into PyTorch tensor
-    tensor = TRANSFORM(img).unsqueeze(0)
-    return tensor, file.filename or "unknown.jpg"
+        with Image.open(io.BytesIO(contents), formats=[fmt]) as image:
+            # The reference pads to a square before resizing.
+            if max(image.size) > 8192:
+                raise HTTPException(413, "Choose a photo up to 8192 pixels per side.")
+            image.verify()
+        with Image.open(io.BytesIO(contents)) as image:
+            image.load()
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise HTTPException(400, "Cannot decode the photo. Choose another image.") from exc
+    stream = io.BytesIO(contents)
+    stream.name = file.filename
+    return stream

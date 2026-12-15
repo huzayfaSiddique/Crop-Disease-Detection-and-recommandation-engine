@@ -29,6 +29,8 @@ export default function Result() {
       </Screen>
     );
   const healthy = p.kind === 'healthy';
+  const hasDetails = !!(p.profile.symptoms.length || p.profile.prevention.length);
+  const openLibrary = healthy || !hasDetails;
   return (
     <Screen>
       <Flow>
@@ -51,7 +53,10 @@ export default function Result() {
             ? 'The closest learned pattern is a healthy leaf. Look at other leaves if you see changes.'
             : 'This photo resembles the named condition. Compare the visible signs before taking action.'}
         </Body>
-        {p.profile.pathogen && (
+        {hasDetails && (
+          <Notice>Educational information · review pending</Notice>
+        )}
+        {p.profile.pathogen && !healthy && (
           <Body>Associated cause in the profile: {p.profile.pathogen}.</Body>
         )}
         <Body>A score alone cannot confirm plant health.</Body>
@@ -64,8 +69,11 @@ export default function Result() {
         />
         <Fold title="Common symptoms" lines={p.profile.symptoms} />
         <Fold title="Prevention" lines={p.profile.prevention} />
-        {!healthy && !p.profile.symptoms.length && (
-          <Body>Detailed symptom information is currently unavailable.</Body>
+        {!healthy && !hasDetails && (
+          <Notice>
+            Symptoms and prevention information are not yet available for this
+            condition.
+          </Notice>
         )}
         <Fold
           title="Other possible matches"
@@ -79,11 +87,11 @@ export default function Result() {
           )}
         />
         <Action
-          label={healthy ? 'View crop library' : 'Read disease details'}
+          label={openLibrary ? 'View crop library' : 'Read disease details'}
           icon="book"
           onPress={() =>
             router.navigate(
-              healthy
+              openLibrary
                 ? { pathname: '/library', params: { crop: cropName(p.id) } }
                 : { pathname: '/disease-details', params: { id: p.id } },
             )

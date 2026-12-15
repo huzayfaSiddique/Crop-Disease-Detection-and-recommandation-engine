@@ -16,15 +16,10 @@ async def lifespan(app: FastAPI):
     """
     Loads the PyTorch/TorchScript model into memory on startup (zero cold-start).
     """
-    print("\n" + "=" * 60)
-    print(f"🌱 Initializing {config.API_TITLE} (v{config.API_VERSION})")
-    print("=" * 60)
-    # Warm-load model singleton
-    model_service = ModelService.get_instance()
-    model_service.load()
-    print("🚀 FastAPI server startup ready. Accepting requests!\n")
+    app.state.model = ModelService()
+    app.state.model.load()
     yield
-    print("\n🛑 Shutting down CropTriage backend cleanly.")
+    del app.state.model
 
 
 app = FastAPI(

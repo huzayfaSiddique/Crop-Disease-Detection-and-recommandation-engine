@@ -49,9 +49,11 @@ export default function DiseaseDetails() {
         )}
         {data.state === 'ready' && (
           <>
-            {mode === 'mock' && (
-              <Notice>Educational example · pending review</Notice>
-            )}
+            <Notice>
+              {mode === 'mock'
+                ? 'Educational example · pending review'
+                : 'Educational information from the pilot library · review pending'}
+            </Notice>
             {data.value.pathogen && (
               <Body>Associated cause: {data.value.pathogen}.</Body>
             )}

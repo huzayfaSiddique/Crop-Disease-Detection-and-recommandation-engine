@@ -22,6 +22,16 @@ const fixture = {
 };
 const err = (kind) => (e) => e.kind === kind;
 const fresh = () => new AbortController().signal;
+test('rejection is never shown as a possible disease alternative', () => {
+  const r = mapPrediction({
+    ...fixture,
+    top3_predictions: [
+      { class_name: rejection, confidence: 0.05 },
+      { class_name: labels[11], confidence: 0.03 },
+    ],
+  });
+  assert.deepEqual(r.alternatives, [{ id: labels[11], confidence: 0.03 }]);
+});
 test('preserve server decisions, accept absent optional information and format confidence once', () => {
   const r = mapPrediction(fixture);
   assert.equal(percent(r.confidence), '92%');
