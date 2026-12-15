@@ -1,8 +1,12 @@
 """
 Pydantic schemas for request and response validation.
 """
-from typing import List, Optional, Dict, Any
+from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
+
+CropName = Literal["Chilli", "Citrus", "Potato", "Tomato", "Wheat"]
+AnalysisView = Literal["full", "center"]
+DecisionReason = Literal["out_of_scope", "low_confidence", "crop_mismatch", "views_disagree"]
 
 
 class TopPrediction(BaseModel):
@@ -37,6 +41,8 @@ class PredictionResponse(BaseModel):
     action_guidance: str
     details: DiseaseDetails
     retake_guidelines: Optional[List[str]] = None
+    decision_reason: Optional[DecisionReason] = None
+    analysis_view: AnalysisView = "full"
 
 
 class HealthResponse(BaseModel):

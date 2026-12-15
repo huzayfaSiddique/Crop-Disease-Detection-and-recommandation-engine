@@ -6,3 +6,8 @@ export const crops = [
   { name: 'Wheat', photo: require('../assets/crops/wheat.jpg') },
 ] as const;
 export type Crop = (typeof crops)[number];
+
+export const cropSamples = crops.map(({ name, photo }) => ({
+  name,
+  photo: name === 'Tomato' ? require('../assets/leaf-example.jpg') : photo,
+}));

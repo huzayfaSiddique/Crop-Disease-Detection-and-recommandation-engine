@@ -1,0 +1,1107 @@
+{
+  "environment": {
+    "transport": "FastAPI TestClient",
+    "system": "Windows",
+    "python": "3.13.5",
+    "torch": "2.6.0+cpu",
+    "pillow": "13.0.0",
+    "threads": 2,
+    "omp_num_threads": "2",
+    "model_sha256": "47550c4e756bdc01abbf912995e8b5976d31c6e6228a4bfcc799252319a76ca5"
+  },
+  "sources": {
+    "stress": 28,
+    "pilot": 7,
+    "graphics": 11
+  },
+  "duplicate_assets": {
+    "mobile/assets/crops/chilli.jpg": "dataset_pipeline/data/internet_stress_test_20/13_chilli_leaf.jpg",
+    "mobile/assets/crops/citrus.jpg": "dataset_pipeline/data/internet_stress_test_20/12_citrus_canker_2.jpg",
+    "mobile/assets/crops/potato.jpg": "dataset_pipeline/data/internet_stress_test_20/07_potato_early_blight.jpg",
+    "mobile/assets/crops/tomato.jpg": "dataset_pipeline/data/internet_stress_test_20/02_tomato_septoria_2.jpg",
+    "mobile/assets/crops/wheat.jpg": "dataset_pipeline/data/internet_stress_test_20/08_wheat_brown_rust.jpg",
+    "mobile/assets/leaf-example.jpg": "ml/data/sample_images/septoria_leaf_spot.jpg"
+  },
+  "requests": 1146,
+  "parity_errors": 0,
+  "originals_by_mode": {
+    "auto": {
+      "images": 35,
+      "accepted": 14,
+      "outcomes": {
+        "False Reject": 10,
+        "False Positive": 4,
+        "Crop-only Accept": 1,
+        "Correct Reject": 10,
+        "Correct Accept": 9,
+        "Unlabeled": 1
+      },
+      "known_supported_leaves": 24,
+      "exact_labeled_supported_leaves": 22,
+      "exact_correct": 9,
+      "cross_crop_errors": 3,
+      "ood_total": 10,
+      "ood_rejected": 10
+    },
+    "crop": {
+      "images": 35,
+      "accepted": 11,
+      "outcomes": {
+        "False Reject": 13,
+        "False Positive": 1,
+        "Crop-only Accept": 1,
+        "Correct Reject": 10,
+        "Correct Accept": 9,
+        "Unlabeled": 1
+      },
+      "known_supported_leaves": 24,
+      "exact_labeled_supported_leaves": 22,
+      "exact_correct": 9,
+      "cross_crop_errors": 0,
+      "ood_total": 10,
+      "ood_rejected": 10
+    },
+    "center": {
+      "images": 35,
+      "accepted": 12,
+      "outcomes": {
+        "Correct Accept": 10,
+        "False Reject": 12,
+        "False Positive": 1,
+        "Crop-only Accept": 1,
+        "Correct Reject": 10,
+        "Unlabeled": 1
+      },
+      "known_supported_leaves": 24,
+      "exact_labeled_supported_leaves": 22,
+      "exact_correct": 10,
+      "cross_crop_errors": 0,
+      "ood_total": 10,
+      "ood_rejected": 10
+    }
+  },
+  "perturbations": {
+    "auto": {
+      "bright_35": {
+        "images": 24,
+        "accepted": 15,
+        "outcomes": {
+          "False Reject": 9,
+          "False Positive": 5,
+          "Correct Accept": 10
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 4,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9138
+      },
+      "crop_bottom_right": {
+        "images": 24,
+        "accepted": 14,
+        "outcomes": {
+          "False Reject": 10,
+          "False Positive": 5,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 4,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.913
+      },
+      "crop_top_left": {
+        "images": 24,
+        "accepted": 13,
+        "outcomes": {
+          "False Reject": 11,
+          "False Positive": 3,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 2,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8981
+      },
+      "dark_35": {
+        "images": 24,
+        "accepted": 17,
+        "outcomes": {
+          "False Reject": 7,
+          "False Positive": 6,
+          "Crop-only Accept": 1,
+          "Correct Accept": 10
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 4,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9245
+      },
+      "exif_180": {
+        "images": 24,
+        "accepted": 14,
+        "outcomes": {
+          "False Reject": 10,
+          "False Positive": 4,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8875
+      },
+      "exif_270": {
+        "images": 24,
+        "accepted": 14,
+        "outcomes": {
+          "False Reject": 10,
+          "False Positive": 4,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8868
+      },
+      "exif_90": {
+        "images": 24,
+        "accepted": 14,
+        "outcomes": {
+          "False Reject": 10,
+          "False Positive": 4,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.888
+      },
+      "gaussian_blur": {
+        "images": 24,
+        "accepted": 13,
+        "outcomes": {
+          "False Reject": 11,
+          "False Positive": 3,
+          "Correct Accept": 10
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8805
+      },
+      "jpeg_30": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "False Reject": 12,
+          "False Positive": 4,
+          "Correct Accept": 7,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 7,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9006
+      },
+      "jpeg_60": {
+        "images": 24,
+        "accepted": 15,
+        "outcomes": {
+          "False Reject": 9,
+          "False Positive": 4,
+          "Correct Accept": 10,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9179
+      },
+      "motion_blur": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "False Reject": 12,
+          "False Positive": 3,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 2,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8801
+      },
+      "original": {
+        "images": 24,
+        "accepted": 14,
+        "outcomes": {
+          "False Reject": 10,
+          "False Positive": 4,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8887
+      },
+      "rotate_180": {
+        "images": 24,
+        "accepted": 15,
+        "outcomes": {
+          "False Reject": 9,
+          "False Positive": 4,
+          "Crop-only Accept": 1,
+          "Correct Accept": 10
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8884
+      },
+      "rotate_270": {
+        "images": 24,
+        "accepted": 15,
+        "outcomes": {
+          "False Reject": 9,
+          "False Positive": 6,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 3,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9199
+      },
+      "rotate_90": {
+        "images": 24,
+        "accepted": 15,
+        "outcomes": {
+          "False Reject": 9,
+          "False Positive": 4,
+          "Correct Accept": 11
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 11,
+        "cross_crop_errors": 2,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9184
+      }
+    },
+    "crop": {
+      "bright_35": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "False Reject": 13,
+          "False Positive": 1,
+          "Correct Accept": 10
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9138
+      },
+      "crop_bottom_right": {
+        "images": 24,
+        "accepted": 10,
+        "outcomes": {
+          "False Reject": 14,
+          "False Positive": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.913
+      },
+      "crop_top_left": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "False Reject": 13,
+          "False Positive": 1,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8981
+      },
+      "dark_35": {
+        "images": 24,
+        "accepted": 13,
+        "outcomes": {
+          "False Reject": 11,
+          "False Positive": 2,
+          "Crop-only Accept": 1,
+          "Correct Accept": 10
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9245
+      },
+      "exif_180": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "False Reject": 13,
+          "False Positive": 1,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8875
+      },
+      "exif_270": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "False Reject": 13,
+          "False Positive": 1,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8868
+      },
+      "exif_90": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "False Reject": 13,
+          "False Positive": 1,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.888
+      },
+      "gaussian_blur": {
+        "images": 24,
+        "accepted": 10,
+        "outcomes": {
+          "False Reject": 14,
+          "Correct Accept": 10
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8805
+      },
+      "jpeg_30": {
+        "images": 24,
+        "accepted": 9,
+        "outcomes": {
+          "False Reject": 15,
+          "False Positive": 1,
+          "Correct Accept": 7,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 7,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9006
+      },
+      "jpeg_60": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "False Reject": 12,
+          "False Positive": 1,
+          "Correct Accept": 10,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9179
+      },
+      "motion_blur": {
+        "images": 24,
+        "accepted": 10,
+        "outcomes": {
+          "False Reject": 14,
+          "False Positive": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8801
+      },
+      "original": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "False Reject": 13,
+          "False Positive": 1,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8887
+      },
+      "rotate_180": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "False Reject": 12,
+          "False Positive": 1,
+          "Crop-only Accept": 1,
+          "Correct Accept": 10
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8884
+      },
+      "rotate_270": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "False Reject": 12,
+          "False Positive": 3,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9199
+      },
+      "rotate_90": {
+        "images": 24,
+        "accepted": 13,
+        "outcomes": {
+          "False Reject": 11,
+          "False Positive": 2,
+          "Correct Accept": 11
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 11,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9184
+      }
+    },
+    "center": {
+      "bright_35": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "Correct Accept": 10,
+          "False Reject": 12,
+          "False Positive": 1,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8645
+      },
+      "crop_bottom_right": {
+        "images": 24,
+        "accepted": 9,
+        "outcomes": {
+          "False Reject": 15,
+          "Crop-only Accept": 1,
+          "Correct Accept": 8
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 8,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8999
+      },
+      "crop_top_left": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "False Reject": 13,
+          "False Positive": 1,
+          "Crop-only Accept": 1,
+          "Correct Accept": 9
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8659
+      },
+      "dark_35": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "Correct Accept": 11,
+          "False Reject": 12,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 11,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8822
+      },
+      "exif_180": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "Correct Accept": 10,
+          "False Reject": 12,
+          "False Positive": 1,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8745
+      },
+      "exif_270": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "Correct Accept": 10,
+          "False Reject": 12,
+          "False Positive": 1,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8709
+      },
+      "exif_90": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "Correct Accept": 10,
+          "False Reject": 12,
+          "False Positive": 1,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8713
+      },
+      "gaussian_blur": {
+        "images": 24,
+        "accepted": 8,
+        "outcomes": {
+          "False Reject": 16,
+          "Correct Accept": 8
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 8,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8182
+      },
+      "jpeg_30": {
+        "images": 24,
+        "accepted": 9,
+        "outcomes": {
+          "False Reject": 15,
+          "False Positive": 2,
+          "Correct Accept": 7
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 7,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8447
+      },
+      "jpeg_60": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "Correct Accept": 9,
+          "False Reject": 13,
+          "False Positive": 1,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8479
+      },
+      "motion_blur": {
+        "images": 24,
+        "accepted": 8,
+        "outcomes": {
+          "False Reject": 16,
+          "Correct Accept": 8
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 8,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8194
+      },
+      "original": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "Correct Accept": 10,
+          "False Reject": 12,
+          "False Positive": 1,
+          "Crop-only Accept": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8747
+      },
+      "rotate_180": {
+        "images": 24,
+        "accepted": 10,
+        "outcomes": {
+          "Correct Accept": 9,
+          "False Reject": 14,
+          "False Positive": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.8679
+      },
+      "rotate_270": {
+        "images": 24,
+        "accepted": 12,
+        "outcomes": {
+          "Correct Accept": 9,
+          "False Reject": 12,
+          "False Positive": 3
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 9,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9133
+      },
+      "rotate_90": {
+        "images": 24,
+        "accepted": 11,
+        "outcomes": {
+          "Correct Accept": 10,
+          "False Reject": 13,
+          "False Positive": 1
+        },
+        "known_supported_leaves": 24,
+        "exact_labeled_supported_leaves": 22,
+        "exact_correct": 10,
+        "cross_crop_errors": 0,
+        "ood_total": 0,
+        "ood_rejected": 0,
+        "mean_top1": 0.9056
+      }
+    }
+  },
+  "center_comparison": {
+    "bright_35": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/09_wheat_yellow_rust.jpg"
+      ],
+      "new_false_positives": []
+    },
+    "crop_bottom_right": {
+      "rescued_exact": [],
+      "lost_exact": [
+        "ml/data/sample_images/septoria_leaf_spot.jpg"
+      ],
+      "new_false_positives": []
+    },
+    "crop_top_left": {
+      "rescued_exact": [
+        "ml/data/sample_images/healthy_tomato.jpg"
+      ],
+      "lost_exact": [
+        "ml/data/sample_images/septoria_leaf_spot.jpg"
+      ],
+      "new_false_positives": [
+        "dataset_pipeline/data/internet_stress_test_20/09_wheat_yellow_rust.jpg"
+      ]
+    },
+    "dark_35": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [],
+      "new_false_positives": []
+    },
+    "exif_180": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [],
+      "new_false_positives": []
+    },
+    "exif_270": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [],
+      "new_false_positives": []
+    },
+    "exif_90": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [],
+      "new_false_positives": []
+    },
+    "gaussian_blur": {
+      "rescued_exact": [],
+      "lost_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/08_wheat_brown_rust.jpg",
+        "dataset_pipeline/data/internet_stress_test_20/26_potato_late_blight_test.jpg"
+      ],
+      "new_false_positives": []
+    },
+    "jpeg_30": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/23_citrus_canker_test.jpg"
+      ],
+      "lost_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/09_wheat_yellow_rust.jpg"
+      ],
+      "new_false_positives": [
+        "dataset_pipeline/data/internet_stress_test_20/24_citrus_greening_test.jpg"
+      ]
+    },
+    "jpeg_60": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/09_wheat_yellow_rust.jpg",
+        "ml/data/sample_images/septoria_leaf_spot.jpg"
+      ],
+      "new_false_positives": []
+    },
+    "motion_blur": {
+      "rescued_exact": [],
+      "lost_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/22_chilli_healthy_test.jpg"
+      ],
+      "new_false_positives": []
+    },
+    "original": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [],
+      "new_false_positives": []
+    },
+    "rotate_180": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [
+        "ml/data/sample_images/healthy_tomato.jpg",
+        "ml/data/sample_images/septoria_leaf_spot.jpg"
+      ],
+      "new_false_positives": []
+    },
+    "rotate_270": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [
+        "ml/data/sample_images/septoria_leaf_spot.jpg"
+      ],
+      "new_false_positives": []
+    },
+    "rotate_90": {
+      "rescued_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/01_tomato_septoria_leaf.jpg"
+      ],
+      "lost_exact": [
+        "dataset_pipeline/data/internet_stress_test_20/09_wheat_yellow_rust.jpg",
+        "ml/data/sample_images/septoria_leaf_spot.jpg"
+      ],
+      "new_false_positives": []
+    }
+  },
+  "latency": {
+    "auto": {
+      "median_ms": 47.08,
+      "p95_ms": 109.94,
+      "n": 35
+    },
+    "crop": {
+      "median_ms": 46.67,
+      "p95_ms": 107.32,
+      "n": 35
+    },
+    "center": {
+      "median_ms": 72.29,
+      "p95_ms": 160.68,
+      "n": 35
+    }
+  },
+  "api_edge_cases": [
+    {
+      "case": "corrupt JPEG",
+      "expected": 400,
+      "status": 400,
+      "triage": null,
+      "class": null,
+      "ms": 2.84
+    },
+    {
+      "case": "text content",
+      "expected": 400,
+      "status": 400,
+      "triage": null,
+      "class": null,
+      "ms": 1.82
+    },
+    {
+      "case": "oversize dimensions",
+      "expected": 413,
+      "status": 413,
+      "triage": null,
+      "class": null,
+      "ms": 2.06
+    },
+    {
+      "case": "oversize bytes",
+      "expected": 413,
+      "status": 413,
+      "triage": null,
+      "class": null,
+      "ms": 23.71
+    },
+    {
+      "case": "wrong media type",
+      "expected": 415,
+      "status": 415,
+      "triage": null,
+      "class": null,
+      "ms": 2.48
+    },
+    {
+      "case": "WebP",
+      "expected": 200,
+      "status": 200,
+      "triage": "HIGH",
+      "class": "Tomato___Septoria_Leaf_Spot",
+      "ms": 30.27
+    },
+    {
+      "case": "RGB PNG",
+      "expected": 200,
+      "status": 200,
+      "triage": "HIGH",
+      "class": "Tomato___Septoria_Leaf_Spot",
+      "ms": 27.63
+    },
+    {
+      "case": "RGBA PNG",
+      "expected": 200,
+      "status": 200,
+      "triage": "HIGH",
+      "class": "Tomato___Septoria_Leaf_Spot",
+      "ms": 27.5
+    },
+    {
+      "case": "uniform RGB under alpha",
+      "expected": 422,
+      "status": 422,
+      "triage": null,
+      "class": null,
+      "ms": 3.53
+    },
+    {
+      "case": "EXIF portrait",
+      "expected": 200,
+      "status": 200,
+      "triage": "HIGH",
+      "class": "Tomato___Septoria_Leaf_Spot",
+      "ms": 24.34
+    }
+  ],
+  "graphics_controls": {
+    "auto": {
+      "images": 11,
+      "accepted": 0,
+      "outcomes": {
+        "Correct Reject": 11
+      },
+      "known_supported_leaves": 0,
+      "exact_labeled_supported_leaves": 0,
+      "exact_correct": 0,
+      "cross_crop_errors": 0,
+      "ood_total": 11,
+      "ood_rejected": 11
+    },
+    "crop": {
+      "images": 11,
+      "accepted": 0,
+      "outcomes": {
+        "Correct Reject": 11
+      },
+      "known_supported_leaves": 0,
+      "exact_labeled_supported_leaves": 0,
+      "exact_correct": 0,
+      "cross_crop_errors": 0,
+      "ood_total": 11,
+      "ood_rejected": 11
+    },
+    "center": {
+      "images": 11,
+      "accepted": 0,
+      "outcomes": {
+        "Correct Reject": 11
+      },
+      "known_supported_leaves": 0,
+      "exact_labeled_supported_leaves": 0,
+      "exact_correct": 0,
+      "cross_crop_errors": 0,
+      "ood_total": 11,
+      "ood_rejected": 11
+    }
+  },
+  "graphics_model_accepts_before_upload_validation": {
+    "auto": 7,
+    "crop": 0,
+    "center": 0
+  }
+}

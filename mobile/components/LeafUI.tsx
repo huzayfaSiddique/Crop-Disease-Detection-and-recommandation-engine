@@ -32,8 +32,8 @@ export function Notice({
 }: PropsWithChildren<{ warning?: boolean }>) {
   return (
     <View style={[styles.notice, warning && styles.warning]}>
-      <Icon name="info" />
-      <Text accessibilityLiveRegion="polite" style={[type.row, styles.grow]}>
+      <Icon name="info" color={warning ? colors.warning : colors.primary} />
+      <Text accessibilityLiveRegion="polite" style={[type.body, styles.grow, warning && styles.warningText]}>
         {children}
       </Text>
     </View>
@@ -44,13 +44,13 @@ export function Demo() {
     <Text style={styles.demo}>Demonstration · simulated result</Text>
   ) : null;
 }
-export function HomeAction() {
+export function HomeAction({ label = 'Back to scan' }: { label?: string }) {
   const router = useRouter();
   return (
     <Action
       icon="back"
-      label="Return to Home"
-      variant="guide"
+      label={label}
+      variant="text"
       onPress={() => router.dismissTo('/')}
     />
   );
@@ -61,12 +61,14 @@ export function LeafImage({
   onReady,
   onFail,
   compact = false,
+  height,
 }: {
   source: ImageSourcePropType;
   label: string;
   onReady?: () => void;
   onFail?: () => void;
   compact?: boolean;
+  height?: number;
 }) {
   return (
     <Image
@@ -76,7 +78,7 @@ export function LeafImage({
       resizeMode="contain"
       onLoad={onReady}
       onError={onFail}
-      style={[styles.photo, compact && styles.compact]}
+      style={[styles.photo, compact && styles.compact, height !== undefined && { height }]}
     />
   );
 }
@@ -96,7 +98,7 @@ export function Fold({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={title}
-        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
         onPress={() => setOpen(!open)}
         style={styles.toggle}
       >
@@ -116,12 +118,11 @@ const styles = StyleSheet.create({
   flow: { gap: space.md },
   photo: {
     width: '100%',
-    aspectRatio: 1.42,
-    maxHeight: 310,
+    height: 236,
     backgroundColor: colors.positiveSurface,
     borderRadius: sizes.radius,
   },
-  compact: { aspectRatio: 2.3, maxHeight: 185 },
+  compact: { height: 158 },
   notice: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -129,11 +130,14 @@ const styles = StyleSheet.create({
     padding: space.md,
     backgroundColor: colors.positiveSurface,
     borderRadius: sizes.radius,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
-  warning: { backgroundColor: colors.amber },
+  warning: { backgroundColor: colors.amber, borderColor: colors.amberBorder },
+  warningText: { color: colors.warning },
   grow: { flex: 1 },
   demo: { ...type.small, color: colors.primary },
-  fold: { borderTopWidth: 1, borderColor: colors.line },
+  fold: { borderTopWidth: 1, borderColor: colors.border },
   toggle: {
     flexDirection: 'row',
     alignItems: 'center',

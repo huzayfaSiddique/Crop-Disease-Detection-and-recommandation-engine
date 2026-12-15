@@ -1,6 +1,8 @@
 import math
+from io import BytesIO
 
 import pytest
+from PIL import Image
 
 from backend.app import config
 
@@ -51,3 +53,15 @@ def test_one_file_only(client):
     field = ("file", ("leaf.jpg", PHOTO, "image/jpeg"))
     for files in [[], [field, field], [("other", field[1])]]:
         assert client.post("/api/predict", files=files).status_code == 422
+
+
+@pytest.mark.parametrize("alpha_only", [False, True])
+def test_uniform_model_input_is_rejected(client, alpha_only):
+    photo = Image.new("RGBA", (64, 64), (0, 0, 0, 0 if alpha_only else 255))
+    if alpha_only:
+        photo.paste((0, 0, 0, 255), (4, 2, 20, 30))
+    stream = BytesIO()
+    photo.save(stream, "PNG")
+    result = client.post("/api/predict", files={"file": ("flat.png", stream.getvalue(), "image/png")})
+    assert result.status_code == 422
+    assert result.json()["detail"]["code"] == "flat_image"

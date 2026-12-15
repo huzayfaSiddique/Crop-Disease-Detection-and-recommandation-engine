@@ -2,20 +2,11 @@ import {
   labels,
   rejection,
   ScanError,
+  septoria,
+  septoriaOverview,
   type Issue,
   type Prediction,
-  type Profile,
 } from './domain.ts';
-export const septoria = labels[12];
-// Educational excerpt from the repository's older tomato profile. Review pending.
-export const sampleProfile: Profile = {
-  pathogen: 'Septoria lycopersici (fungus)',
-  symptoms: [
-    'Small round spots with pale centers and dark margins.',
-    'Affected leaves may yellow.',
-  ],
-  prevention: ['Water the soil at the base of the plant.'],
-};
 export async function delay(ms: number, signal: AbortSignal) {
   if (signal.aborted) throw new ScanError('cancelled');
   await new Promise<void>((resolve, reject) => {
@@ -64,7 +55,7 @@ export function mockPrediction(name: string, retry: boolean): Prediction {
       { id: id === labels[11] ? septoria : labels[11], confidence: 0.05 },
       { id: labels[14], confidence: 0.02 },
     ],
-    profile: id === septoria ? sampleProfile : { symptoms: [], prevention: [] },
+    profile: id === septoria ? septoriaOverview : { symptoms: [], prevention: [] },
     tips: [],
   };
 }

@@ -1,130 +1,87 @@
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { Screen } from '../components/Screen';
-import { Body, Flow, Heading, Notice } from '../components/LeafUI';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Image, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Choice } from '../components/Choice';
 import { Icon } from '../components/Icon';
-import { Action } from '../components/Action';
+import { Interactive } from '../components/Interactive';
+import { Body, Heading } from '../components/LeafUI';
+import { Screen } from '../components/Screen';
 import { crops } from '../constants/crops';
-import { condition, cropName, messages } from '../services/domain';
-import { diseaseList } from '../services/providers';
-import { useResource } from '../hooks/useResource';
-import { colors, sizes, space, type } from '../theme';
+import { condition, cropName } from '../services/domain';
+import { fieldGuide, guideClasses } from '../constants/fieldGuides';
+import { colors, panel, sizes, space, type } from '../theme';
+
+const categories = ['All crops', ...crops.map((crop) => crop.name)] as const;
 
 export default function Library() {
-  const { crop } = useLocalSearchParams<{ crop?: string }>(),
-    router = useRouter();
-  const filter = crops.find((c) => c.name === crop)?.name || 'All';
-  const { data, retry } = useResource(diseaseList);
-  const ids =
-    data.state === 'ready'
-      ? data.value.filter((id) => filter === 'All' || cropName(id) === filter)
-      : [];
-  return (
-    <Screen>
-      <Flow>
-        <Heading>Disease library</Heading>
-        <Body>Browse the conditions covered for each crop.</Body>
-        <View style={styles.filters}>
-          {['All', ...crops.map((c) => c.name)].map((c) => {
-            const active = c === filter;
-            return (
-              <Pressable
-                key={c}
-                accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-                onPress={() => router.setParams({ crop: c })}
-                style={({ pressed }) => [
-                  styles.chip,
-                  active && styles.active,
-                  pressed && styles.pressed,
-                ]}
-              >
-                {active && <Icon name="leaf" size={16} color={colors.paper} />}
-                <Text style={[type.small, active && styles.white]}>{c}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-        {data.state === 'loading' && <Notice>Loading disease profiles…</Notice>}
-        {data.state === 'error' && (
-          <>
-            <Notice warning>{messages[data.issue]}</Notice>
-            <Action label="Retry library" icon="book" onPress={retry} />
-          </>
-        )}
-        {data.state === 'ready' && !ids.length && (
-          <Body>No disease entries available for this selection.</Body>
-        )}
-        {crops.map((c) => {
-          const list = ids.filter((id) => cropName(id) === c.name);
-          if (!list.length) return null;
+  const { crop } = useLocalSearchParams<{ crop?: string }>();
+  const router = useRouter();
+  const { width, fontScale } = useWindowDimensions();
+  const twoColumns = width >= 768 && fontScale <= 1.25;
+  const selected = crops.find((entry) => entry.name === crop)?.name ?? 'All crops';
+  const visible = selected === 'All crops' ? crops : crops.filter((entry) => entry.name === selected);
+
+  const cards = visible.map((entry) => (
+    <View key={entry.name} style={[panel, styles.card]}>
+      <View style={styles.crop}>
+        <Image accessible={false} source={entry.photo} resizeMode="cover" style={styles.thumbnail} />
+        <Text accessibilityRole="header" aria-level={2} style={[type.section, styles.cropName]}>{entry.name}</Text>
+      </View>
+      {guideClasses.filter((id) => cropName(id) === entry.name)
+        .sort((a, b) => Number(a.endsWith('___Healthy')) - Number(b.endsWith('___Healthy')))
+        .map((id) => {
+          const title = id.endsWith('___Healthy') ? 'Healthy reference' : condition(id);
           return (
-            <View key={c.name}>
-              <View style={styles.group}>
-                <Image
-                  source={c.photo}
-                  style={styles.thumb}
-                  accessible={false}
-                />
-                <Text accessibilityRole="header" style={type.section}>
-                  {c.name}
-                </Text>
+            <Interactive key={id} accessibilityRole="button" accessibilityLabel={`${entry.name} · ${title} field guide`}
+              onPress={() => router.navigate({ pathname: '/disease-details', params: { id, from: 'library', filter: selected } })}
+              style={({ pressed, hovered }) => [styles.guide, (pressed || hovered) && styles.guideActive]}>
+              <View style={styles.guideText}>
+                <Text style={type.row}>{title}</Text>
+                <Text style={type.small}>{fieldGuide(id)?.cue}</Text>
               </View>
-              {list.map((id) => (
-                <Pressable
-                  key={id}
-                  accessibilityRole="button"
-                  onPress={() =>
-                    router.navigate({
-                      pathname: '/disease-details',
-                      params: { id, from: 'library' },
-                    })
-                  }
-                  style={({ pressed }) => [
-                    styles.row,
-                    pressed && styles.pressed,
-                  ]}
-                >
-                  <Text style={[type.row, styles.label]}>{condition(id)}</Text>
-                  <Icon name="arrow" size={16} />
-                </Pressable>
-              ))}
-            </View>
+              <Icon name="arrow" size={16} color={colors.accent} />
+            </Interactive>
           );
         })}
-      </Flow>
+    </View>
+  ));
+
+  return (
+    <Screen wide stickyHeaderIndices={[1]}>
+      <View style={styles.intro}>
+        <Heading>Crops explorer</Heading>
+        <Body>Browse the conditions covered by the leaf scanner.</Body>
+      </View>
+      <View style={styles.sticky}>
+        <View style={styles.filters}>
+          {categories.map((name) => (
+            <Choice key={name} label={name} selected={name === selected} onPress={() => router.setParams({ crop: name })} />
+          ))}
+        </View>
+      </View>
+      {twoColumns ? (
+        <View style={styles.grid}>
+          <View style={styles.stack}>{cards.filter((_, index) => index % 2 === 0)}</View>
+          <View style={styles.stack}>{cards.filter((_, index) => index % 2 === 1)}</View>
+        </View>
+      ) : (
+        <View style={styles.stack}>{cards}</View>
+      )}
     </Screen>
   );
 }
+
 const styles = StyleSheet.create({
-  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  chip: {
-    minHeight: sizes.target,
-    paddingHorizontal: space.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.xs,
-    borderRadius: sizes.radius,
-    borderWidth: 1,
-    borderColor: colors.line,
-  },
-  active: { backgroundColor: colors.primary, borderColor: colors.primary },
-  white: { color: colors.paper },
-  pressed: { opacity: 0.72 },
-  thumb: { width: 48, height: 42, borderRadius: sizes.thumbnailRadius },
-  group: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    marginVertical: space.sm,
-  },
-  row: {
-    minHeight: sizes.action,
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: space.sm,
-    borderTopWidth: 1,
-    borderColor: colors.line,
-  },
-  label: { flex: 1 },
+  intro: { gap: space.xs, marginBottom: space.sm },
+  sticky: { backgroundColor: colors.canvas, paddingVertical: space.sm, marginBottom: space.sm },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs, paddingHorizontal: 2, paddingVertical: 2 },
+  grid: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
+  stack: { flex: 1, gap: space.sm, minWidth: 0 },
+  card: { gap: space.xs },
+  crop: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.xs },
+  thumbnail: { width: 52, height: 44, borderRadius: sizes.thumbnailRadius },
+  cropName: { flexShrink: 1 },
+  guide: { minHeight: sizes.target, padding: space.sm, borderRadius: sizes.radius, backgroundColor: colors.canvas,
+    flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  guideActive: { backgroundColor: colors.positiveSurface },
+  guideText: { flex: 1, gap: 2 },
 });

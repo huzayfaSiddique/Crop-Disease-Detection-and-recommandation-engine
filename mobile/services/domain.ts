@@ -1,3 +1,5 @@
+import type { Crop } from '../constants/crops';
+
 // Ordered exactly as the v2 TorchScript export's class_names.json.
 export const labels = [
   'Chilli___Healthy',
@@ -18,6 +20,7 @@ export const labels = [
   'Wheat___Yellow_Rust',
 ];
 export const rejection = labels[6];
+export const septoria = 'Tomato___Septoria_Leaf_Spot';
 export const catalogue = labels.filter(
   (id) => id !== rejection && !id.endsWith('___Healthy'),
 );
@@ -31,19 +34,35 @@ export type Photo = {
   width: number;
   height: number;
   file?: File;
+  sampleCrop?: Crop['name'];
 };
 export type Profile = {
   symptoms: string[];
   prevention: string[];
   pathogen?: string;
 };
+// Short educational excerpt from the pilot profile, available offline.
+export const septoriaOverview: Profile = {
+  pathogen: 'Septoria lycopersici (fungus)',
+  symptoms: [
+    'Small round spots with pale centers and dark margins.',
+    'Affected leaves may yellow.',
+  ],
+  prevention: ['Water the soil at the base of the plant.'],
+};
 export type Match = { id: string; confidence: number };
+export type ScanOptions = { crop: Crop['name'] | null; focused: boolean };
+export const defaultScanOptions: ScanOptions = { crop: null, focused: false };
+type DecisionReason = 'out_of_scope' | 'low_confidence' | 'crop_mismatch' | 'views_disagree';
 export type Prediction = Match & {
   kind: 'disease' | 'healthy' | 'uncertain' | 'unsupported';
   moderate: boolean;
   alternatives: Match[];
   profile: Profile;
   tips: string[];
+  reason?: DecisionReason;
+  guidance?: string;
+  analyzedView?: 'full' | 'center';
 };
 export const percent = (fraction: number) =>
   (fraction * 100).toLocaleString(undefined, { maximumFractionDigits: 1 }) +
@@ -51,6 +70,7 @@ export const percent = (fraction: number) =>
 export const messages = {
   invalid:
     'Choose a JPEG, PNG or WebP photo up to 10 MiB and 8192 pixels per side.',
+  photo_content: 'Choose a clear leaf photo with visible markings or texture.',
   network: 'Connection lost. Check your network and try again.',
   server: 'The scan service is unavailable. Please try again.',
   timeout: 'The service took too long to reply. Please try again.',
@@ -113,8 +133,17 @@ export function mapPrediction(input: unknown): Prediction {
   )
     throw new ScanError('contract');
   const top = match(p.predicted_class, p.confidence);
+  const reason = p.decision_reason;
+  if (reason != null && reason !== 'out_of_scope' && reason !== 'low_confidence' &&
+      reason !== 'crop_mismatch' && reason !== 'views_disagree') {
+    throw new ScanError('contract');
+  }
+  if (reason != null && p.triage_level !== 'UNCERTAIN') throw new ScanError('contract');
+  if (p.analysis_view != null && p.analysis_view !== 'full' && p.analysis_view !== 'center') {
+    throw new ScanError('contract');
+  }
   const kind =
-    top.id === rejection
+    reason === 'out_of_scope' || (reason == null && top.id === rejection)
       ? 'unsupported'
       : p.triage_level === 'UNCERTAIN'
         ? 'uncertain'
@@ -134,6 +163,9 @@ export function mapPrediction(input: unknown): Prediction {
       })
       .filter((a) => a.id !== top.id && a.id !== rejection),
     tips: strings(p.retake_guidelines),
+    reason: reason ?? undefined,
+    guidance: typeof p.action_guidance === 'string' ? p.action_guidance : undefined,
+    analyzedView: p.analysis_view ?? undefined,
   };
 }
 export function imageFormat(size: number, bytes: Uint8Array) {

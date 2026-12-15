@@ -16,7 +16,9 @@ from torchvision import transforms
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PIPELINE_DIR = SCRIPT_DIR.parent
-DEFAULT_MODEL_DIR = PIPELINE_DIR / "models" / "v1_five_crops"
+DEFAULT_MODEL_DIR = PIPELINE_DIR / "models" / "v2_five_crops_plus_ood"
+FOCUS_FRACTION = 0.70
+FOCUS_CHECK_FRACTION = 0.85
 
 
 class PadToSquare:
@@ -61,10 +63,43 @@ def predict_image(
     tf: transforms.Compose,
     rejection_threshold: float,
     top_k: int = 3,
+    *,
+    focus: bool = False,
 ) -> Dict[str, Any]:
     with Image.open(image_path) as im:
         img = ImageOps.exif_transpose(im).convert("RGB")
-    tensor = tf(img).unsqueeze(0)
+    if focus:
+        close = score_view(center_view(img, FOCUS_FRACTION), model, class_names, tf, rejection_threshold, top_k)
+        wider = score_view(center_view(img, FOCUS_CHECK_FRACTION), model, class_names, tf, rejection_threshold, top_k)
+        latency = close["latency_ms"] + wider["latency_ms"]
+        accepted = close["status"] == wider["status"] == "ACCEPTED"
+        if accepted and close["raw_top1_class"] == wider["raw_top1_class"]:
+            result = min((close, wider), key=lambda view: view["confidence"])
+        else:
+            result = close
+            if close["status"] == "ACCEPTED" or wider["status"] == "ACCEPTED":
+                result["status"] = "Uncertain / unsupported"
+                result["crop"] = "Uncertain"
+                result["disease"] = "Unsupported or non-leaf image"
+                result["decision_reason"] = "views_disagree"
+        result["latency_ms"] = round(latency, 2)
+    else:
+        result = score_view(img, model, class_names, tf, rejection_threshold, top_k)
+    result["image"] = image_path.name
+    return result
+
+
+def center_view(image: Image.Image, fraction: float) -> Image.Image:
+    """Keep the same fraction of each side of the EXIF-oriented image."""
+    width, height = image.size
+    cropped_width = max(1, round(width * fraction))
+    cropped_height = max(1, round(height * fraction))
+    left, top = (width - cropped_width) // 2, (height - cropped_height) // 2
+    return image.crop((left, top, left + cropped_width, top + cropped_height))
+
+
+def score_view(image, model, class_names, transform, threshold, top_k):
+    tensor = transform(image).unsqueeze(0)
 
     t0 = time.perf_counter()
     with torch.no_grad():
@@ -78,12 +113,13 @@ def predict_image(
     crop, disease = top1_class.split("___", 1)
 
     is_ood_class = top1_class.startswith("Out_of_Scope___")
-    status = "ACCEPTED" if (not is_ood_class and top1_conf >= rejection_threshold) else "Uncertain / unsupported"
+    reason = "out_of_scope" if is_ood_class else "low_confidence" if top1_conf < threshold else None
+    accepted = reason is None
     return {
-        "image": image_path.name,
-        "status": status,
-        "crop": crop if status == "ACCEPTED" else "Uncertain",
-        "disease": disease if status == "ACCEPTED" else "Unsupported or non-leaf image",
+        "status": "ACCEPTED" if accepted else "Uncertain / unsupported",
+        "crop": crop if accepted else "Uncertain",
+        "disease": disease if accepted else "Unsupported or non-leaf image",
+        "decision_reason": reason,
         "raw_top1_class": top1_class,
         "confidence": round(top1_conf, 4),
         "latency_ms": round(latency_ms, 2),

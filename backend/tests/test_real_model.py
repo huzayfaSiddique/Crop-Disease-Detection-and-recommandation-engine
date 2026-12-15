@@ -42,3 +42,40 @@ def test_live_bundle_matches_reference(tmp_path):
             assert [(p["class_name"], p["confidence"]) for p in result["top3_predictions"]] == [
                 (p["class_name"], p["confidence"]) for p in ref["top_k"]
             ], image.name
+
+
+def test_closer_view_requires_crop_and_rechecks_a_real_rejected_leaf():
+    samples = config.PROJECT_ROOT / "dataset_pipeline/data/internet_stress_test_20"
+
+    with TestClient(app) as client:
+        def scan(name, query=""):
+            photo = samples / name
+            response = client.post("/api/predict" + query, files={
+                "file": (photo.name, photo.read_bytes(), "image/jpeg")
+            })
+            assert response.status_code == 200, response.text
+            return response.json()
+
+        leaf = "01_tomato_septoria_leaf.jpg"
+        full = scan(leaf)
+        assert full["decision_reason"] == "out_of_scope"
+
+        focus = scan(leaf, "?crop=Tomato&view=center")
+        assert focus["analysis_view"] == "center" and focus["decision_reason"] is None
+        assert focus["predicted_class"] == "Tomato___Septoria_Leaf_Spot"
+        assert focus["confidence"] >= 0.8
+
+        mismatch = scan("13_chilli_leaf.jpg", "?crop=Chilli")
+        assert mismatch["decision_reason"] == "crop_mismatch"
+        assert mismatch["triage_level"] == "UNCERTAIN"
+        assert not mismatch["details"]["symptoms"]
+
+        dog = scan("19_ood_golden_retriever.jpg", "?crop=Tomato&view=center")
+        assert dog["decision_reason"] == "views_disagree"
+        assert dog["triage_level"] == "UNCERTAIN"
+        assert scan("20_ood_hotdog.jpg", "?crop=Tomato&view=center")["decision_reason"] == "out_of_scope"
+
+        response = client.post("/api/predict?view=center", files={
+            "file": (leaf, (samples / leaf).read_bytes(), "image/jpeg")
+        })
+        assert response.status_code == 422

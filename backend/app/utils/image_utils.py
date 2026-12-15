@@ -114,6 +114,13 @@ def process_and_validate_image(file: UploadFile) -> io.BytesIO:
             image.verify()
         with Image.open(io.BytesIO(contents)) as image:
             image.load()
+            # Match the model's RGB input. Some transparent artwork retains
+            # detail only in alpha, which the reference model does not use.
+            if all(low == high for low, high in image.convert("RGB").getextrema()):
+                raise HTTPException(422, detail={
+                    "code": "flat_image",
+                    "message": "The photo has no visible detail for analysis. Choose a clear leaf photo.",
+                })
     except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
         raise HTTPException(400, "Cannot decode the photo. Choose another image.") from exc
     stream = io.BytesIO(contents)

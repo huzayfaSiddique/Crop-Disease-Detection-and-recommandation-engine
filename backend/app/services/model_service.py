@@ -22,7 +22,7 @@ class ModelService:
         try:
             directory = config.MODEL_DIR
             model, labels, settings, transform = load_bundle(directory)
-            indices = json.loads((directory / "class_to_index.json").read_text())
+            indices = json.loads((directory / "class_to_index.json").read_text(encoding="utf-8"))
             if len(labels) != 16 or indices != dict(zip(labels, range(16))):
                 raise ValueError("Inconsistent v2 label order")
             self.threshold = float(settings["rejection_threshold"])
@@ -38,17 +38,16 @@ class ModelService:
             return
 
         self.model, self.classes, self.transform = model, labels, transform
-        # Only exact case-insensitive matches: neither pilot blight profile
-        # represents the combined Tomato Leaf Blight label.
+        # Match by class label and allow casing differences in profile keys.
         try:
-            source = json.loads(config.DISEASE_INFO_PATH.read_text())
+            source = json.loads(config.DISEASE_INFO_PATH.read_text(encoding="utf-8"))
             by_name = {name.casefold(): info for name, info in source.items()}
             self.profiles = {name: by_name[name.casefold()] for name in labels
                              if name.casefold() in by_name}
         except (OSError, ValueError, AttributeError):
             log.exception("Educational profiles unavailable")
 
-    def predict(self, image: BytesIO):
+    def predict(self, image: BytesIO, *, focus: bool = False):
         # Pillow accepts a named stream in place of a path. Keep the original
         # bytes and EXIF for the team's predictor; no temporary photo on disk.
-        return predict_image(image, self.model, self.classes, self.transform, self.threshold)
+        return predict_image(image, self.model, self.classes, self.transform, self.threshold, focus=focus)

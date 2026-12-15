@@ -1,6 +1,12 @@
 # CropTriage mobile
 
-CropTriage helps growers examine one leaf from Chilli, Citrus, Potato, Tomato or Wheat. Home offers the camera and gallery directly. Crop rows open the disease library. Crop selection is unnecessary during a scan because the model returns a combined crop and condition label.
+CropTriage helps growers examine one leaf from Chilli, Citrus, Potato, Tomato or Wheat. Start with **Choose a photo**. Native apps and touch browsers also offer **Take a photo**. The crop library is a separate reference for the crops and conditions the model recognizes.
+
+Use **Scan**, **Crops**, and **Tips** to move between the scanner, crop explorer, and photo guide. On desktop web, drop a supported photo into the upload area or open the file picker. CropTriage keeps scan photos in the active session.
+
+Use **Try a sample photo** on Scan to open a bundled photo for any of the five crops. The crop is preselected in Review. In Live mode, the Tomato sample returns a possible Septoria Leaf Spot match at about 99.6% on the full-photo scan. Other sample results can be inconclusive.
+
+For Windows PowerShell setup, verification photos, and the HCI walkthrough, see [Run the live app on Windows](../README.md#run-the-live-app-on-windows).
 
 ## Try the app on Linux and Android
 
@@ -30,9 +36,11 @@ For a connection timeout, open the LAN address printed by Metro in the phone bro
 
 ## Take a photo and review a scan
 
-Take photo asks for camera access when tapped. Choose from gallery uses the system image picker. On a desktop browser, both actions may open file selection. Use a JPEG, PNG or WebP up to 10 MiB. Preview keeps the whole image visible and waits for successful decoding. Cancelling a replacement preserves the current photo. Unsupported formats, including HEIC, require selecting or exporting a supported image.
+**Take a photo** requests camera access on a native device. **Choose a photo** opens the system picker. Use a JPEG, PNG or WebP up to 10 MiB. Preview keeps the whole image visible and waits for successful decoding. Cancelling a replacement preserves the current photo. Unsupported formats, including HEIC, require selecting or exporting a supported image.
 
-The native picker supplies a temporary URI. The browser supplies a File and a temporary display URL. The app checks size and file signature and never crops the leaf for the model. Only Analyze leaf starts prediction. Cancel returns to preview, and a network failure offers retry with the same image. Selected photos are session state. Going home clears the selection; browser display URLs are released on replacement or clearing. Native cache files are managed by the picker and operating system.
+The native picker supplies a temporary URI. The browser supplies a File and a temporary display URL. The app checks size and file signature and sends the original photo when you start analysis. Cancel returns to preview, and a network failure offers retry with the same image. Selected photos are session state. Going home clears the selection; browser display URLs are released on replacement or clearing. Native cache files are managed by the picker and operating system.
+
+If the model finds no clear match, **Try a closer view** keeps the current photo and outlines the center. Select the known crop and press **Analyze closer view**. The server checks two nested views of the original photo. If the two views disagree or match a different crop, the result stays inconclusive.
 
 ## Simulated demonstration
 
@@ -45,9 +53,9 @@ EXPO_PUBLIC_MOCK_SCENARIO=healthy npm start -- --lan --clear
 EXPO_PUBLIC_MOCK_SCENARIO=network npm run web -- --clear
 ~~~
 
-Run just one command at a time. For persistent settings copy .env.example to .env.local if a local config does not already exist, edit the values and restart Metro. Supported scan scenarios are chilli, citrus, potato, tomato (default), wheat, healthy, moderate, low-confidence, unsupported, network, server, timeout, missing-profile and invalid. The three transient fault scenarios fail on the initial attempt and simulate recovery when Retry analysis is pressed. library-error and library-empty exercise catalogue states. In the browser development build the QA runner can set sessionStorage key croptriage-scenario before an action. Release builds omit this override.
+Run just one command at a time. For persistent settings copy .env.example to .env.local if a local config does not already exist, edit the values and restart Metro. Supported scan scenarios are chilli, citrus, potato, tomato (default), wheat, healthy, moderate, low-confidence, unsupported, network, server, timeout, missing-profile and invalid. The three transient fault scenarios fail on the initial attempt and simulate recovery when Retry analysis is pressed. In the browser development build the QA runner can set sessionStorage key croptriage-scenario before an action. Release builds omit this override.
 
-The catalogue has ten named disease classes. Five healthy classes are scan outcomes and the sixteenth output is a rejection class. An educational Septoria excerpt from the repository's older tomato profile is marked pending review in mock mode. Other missing profiles say so explicitly.
+The Crops explorer provides local visual inspection guides for ten disease classes and five healthy references. Each guide links to a crop-specific scan.
 
 ## Live scans on Linux
 
@@ -79,16 +87,16 @@ EXPO_PUBLIC_PREDICTION_MODE=live EXPO_PUBLIC_API_URL=http://$WIFI_IP:8000 npm st
 
 On the phone, check `http://192.168.1.25:8000/api/health` with the same substitution. Expect `ONLINE`, `model_loaded: true` and 16 classes. Scan the Metro QR code in Expo Go. `127.0.0.1` refers to the phone itself. If health fails, check Wi-Fi isolation and access to TCP 8000; Metro normally uses 8081. For persistent settings put the two `EXPO_PUBLIC_` values with the actual address in `mobile/.env.local` and restart Metro. Keep public variables free of secrets.
 
-Before uploading, the client checks the exact order of all 16 labels. `POST /api/predict` receives just the multipart `file` field (up to 8192 pixels per side and 10 MiB). Unsupported images and low scores lead to retake guidance. Live failures never substitute a simulation. The disease library lists ten conditions; only Tomato Septoria Leaf Spot currently has a matching disease profile. Missing profiles show an unavailable message.
+Before uploading, the client checks the exact order of all 16 labels. `POST /api/predict` receives just the multipart `file` field (up to 8192 pixels per side and 10 MiB). Unsupported images and low scores lead to retake guidance. An image that is completely uniform in the model's RGB input asks for a different photo. The crop library and field guides work offline. Tips shows the current connection state.
 
 ## Code map
 
-- app/ holds the eight screens and the navigation stack. Library filters live in route parameters so returning from a profile preserves the selection.
-- components/ holds the approved header, accessible buttons, crop rows, photo controls, result sections and status notices.
+- app/ holds the scan screens, crop library, field guide and navigation stack. Library filters live in route parameters so returning from a guide preserves the selection.
+- components/ holds the responsive screen layout, accessible buttons, photo controls, result sections and status notices.
 - state/Scan.tsx shares the selected photo and current result. Request ownership prevents overlapping submissions and ignores obsolete replies.
 - hooks/ handles picker interaction and cancellable library reads.
 - services/domain.ts describes the data and validates scores, labels and file formats. config.ts reads public settings, providers.ts selects a provider, mock.ts supplies scenarios, api.ts talks to FastAPI, photo.ts reads local picker assets and request-slot.ts owns the active request.
 - tests/services.test.mjs exercises the mapper, fixtures, cancellation, multipart client and invalid responses using Node's built-in test runner.
-- theme/, constants/, assets/ contain Concept C styling, five crop entries and local imagery. Crop thumbnails are repository examples 13, 12, 07, 02 and 08 from dataset_pipeline/data/internet_stress_test_20/. The guide photo comes from ml/data/sample_images/septoria_leaf_spot.jpg. Confirm image redistribution rights before a public release.
+- theme/, constants/, assets/ contain shared styles, five crop entries and local imagery. Crop thumbnails are repository examples 13, 12, 07, 02 and 08 from dataset_pipeline/data/internet_stress_test_20/. The guide photo comes from ml/data/sample_images/septoria_leaf_spot.jpg. Confirm image redistribution rights before a public release.
 
 Browser testing supplements native testing. Verify camera permissions, gallery cancellation, orientation, TalkBack, physical reach, system Back and network recovery on a real Android phone before signoff.

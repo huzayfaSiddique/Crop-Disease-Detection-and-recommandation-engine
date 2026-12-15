@@ -1,11 +1,14 @@
 import {
   catalogue,
+  cropName,
+  defaultScanOptions,
   labels,
   mapPrediction,
   object,
   profileOf,
   ScanError,
   type Photo,
+  type ScanOptions,
 } from './domain.ts';
 
 export function apiClient(base: string, timeoutMs = 20000) {
@@ -29,6 +32,10 @@ export function apiClient(base: string, timeoutMs = 20000) {
       if (!res.ok) {
         if (res.status === 404 && path.startsWith('/api/diseases/'))
           throw new ScanError('missing');
+        if (res.status === 422 && body) {
+          const payload = await res.json().catch(() => null);
+          if (payload?.detail?.code === 'flat_image') throw new ScanError('photo_content');
+        }
         throw new ScanError(
           [400, 413, 415, 422].includes(res.status) ? 'invalid' : 'server',
         );
@@ -60,7 +67,7 @@ export function apiClient(base: string, timeoutMs = 20000) {
   }
   return {
     health,
-    async predict(photo: Photo, signal: AbortSignal) {
+    async predict(photo: Photo, signal: AbortSignal, options: ScanOptions = defaultScanOptions) {
       await health(signal);
       const data = new FormData();
       if (photo.file) data.append('file', photo.file, photo.filename);
@@ -70,7 +77,18 @@ export function apiClient(base: string, timeoutMs = 20000) {
           name: photo.filename,
           type: photo.mime,
         } as unknown as Blob);
-      return mapPrediction(await request('/api/predict', signal, data));
+      const query = new URLSearchParams();
+      if (options.crop) query.set('crop', options.crop);
+      if (options.focused) query.set('view', 'center');
+      const suffix = query.toString();
+      const result = mapPrediction(await request('/api/predict' + (suffix ? '?' + suffix : ''), signal, data));
+      if (
+        (options.focused && result.analyzedView !== 'center') ||
+        (options.crop && (result.kind === 'disease' || result.kind === 'healthy') && cropName(result.id) !== options.crop)
+      ) {
+        throw new ScanError('readiness');
+      }
+      return result;
     },
     async diseases(signal: AbortSignal) {
       await health(signal);

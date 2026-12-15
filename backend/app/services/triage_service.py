@@ -1,5 +1,5 @@
 from backend.app import config
-from backend.app.api.schemas import DiseaseDetails, PredictionResponse, TopPrediction
+from backend.app.api.schemas import AnalysisView, CropName, DiseaseDetails, PredictionResponse, TopPrediction
 
 RETAKE_TIPS = [
     "Show one supported leaf.",
@@ -22,14 +22,28 @@ def details(label: str, profiles: dict) -> DiseaseDetails:
     )
 
 
-def build_calibrated_response(result: dict, profiles: dict) -> PredictionResponse:
+def build_calibrated_response(
+    result: dict,
+    profiles: dict,
+    *,
+    expected_crop: CropName | None = None,
+    view: AnalysisView = "full",
+) -> PredictionResponse:
     label = result["raw_top1_class"]
     score = result["confidence"]
     # The reference decides BEFORE rounding its confidence for display.
-    accepted = result["status"] == "ACCEPTED"
+    reason = result["decision_reason"]
+    if reason is None and expected_crop is not None and result["crop"] != expected_crop:
+        reason = "crop_mismatch"
+    accepted = reason is None
     if not accepted:
         level, color = "UNCERTAIN", "ROSE_RED"
-        guidance = "No supported match. Try another photo of a single leaf."
+        guidance = {
+            "crop_mismatch": "The model matched a different crop. Check your selection or take a clearer photo.",
+            "views_disagree": "The closer views disagree. Try a new photo of one leaf.",
+            "out_of_scope": "The model could not identify a supported leaf in this photo.",
+            "low_confidence": "The model did not find a strong enough match.",
+        }[reason]
     elif score < config.HIGH_CONFIDENCE_THRESHOLD:
         level, color = "MODERATE", "AMBER_YELLOW"
         guidance = "Compare visible symptoms before drawing conclusions."
@@ -46,6 +60,7 @@ def build_calibrated_response(result: dict, profiles: dict) -> PredictionRespons
         confidence_pct=f"{score:.1%}", predicted_class=label,
         display_name=profile.display_name, details=profile,
         action_guidance=guidance, retake_guidelines=None if accepted else RETAKE_TIPS,
+        decision_reason=reason, analysis_view=view,
         top3_predictions=[
             TopPrediction(**item, confidence_pct=f"{item['confidence']:.1%}",
                           display_name=details(item["class_name"], {}).display_name)

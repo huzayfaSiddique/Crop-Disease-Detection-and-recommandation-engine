@@ -6,11 +6,14 @@ import {
   CameraPermission,
   release,
   selectPhoto,
+  photoFromDrop,
+  photoFromSample,
   type Source,
 } from '../services/photo';
 import { messages, ScanError } from '../services/domain';
+import type { Crop } from '../constants/crops';
 
-export function usePhotoActions() {
+export function usePhotoActions(cropHint?: Crop['name']) {
   const { setPhoto, setOutcome } = useScan();
   const path = usePathname(),
     router = useRouter();
@@ -30,7 +33,7 @@ export function usePhotoActions() {
       };
     }, []),
   );
-  async function choose(source: Source) {
+  async function load(read: () => ReturnType<typeof selectPhoto>, sample = false) {
     if (locked.current) return;
     const current = ++ticket.current;
     locked.current = true;
@@ -38,19 +41,21 @@ export function usePhotoActions() {
     setMessage('');
     setSettings(false);
     try {
-      const next = await selectPhoto(source);
+      const next = await read();
       if (!next) return;
       if (current !== ticket.current) {
         release(next.uri);
         return;
       }
-      setPhoto(next);
+      setPhoto(next, cropHint);
       setOutcome(null);
-      if (path !== '/preview') router.navigate('/preview');
+      if (path === '/uncertain') router.dismissTo('/preview');
+      else if (path !== '/preview') router.navigate('/preview');
     } catch (e) {
       if (current !== ticket.current) return;
       setMessage(
-        e instanceof CameraPermission
+        sample ? 'This sample photo could not be opened. Try again or choose another sample.'
+          : e instanceof CameraPermission
           ? e.message
           : e instanceof ScanError
             ? messages.invalid
@@ -71,5 +76,10 @@ export function usePhotoActions() {
       ),
     );
   }
-  return { busy, message, settings, choose, openSettings };
+  return {
+    busy, message, settings, openSettings,
+    choose: (source: Source) => load(() => selectPhoto(source)),
+    drop: (file: File) => load(() => photoFromDrop(file)),
+    sample: (moduleId: number, crop: Crop['name']) => load(() => photoFromSample(moduleId, crop), true),
+  };
 }

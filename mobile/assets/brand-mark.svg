@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <title>CropTriage leaf scanner</title>
+  <rect width="96" height="96" rx="24" fill="#173D32"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 24H24V34 M62 24H72V34 M24 62V72H34 M72 62V72H62" stroke="#BAD6BE" stroke-width="3"/>
+    <path d="M36 57C29 44 41 36 63 34C62 53 53 65 40 60M34 65L54 44" stroke="#F8F5E9" stroke-width="3.5"/>
+  </g>
+</svg>

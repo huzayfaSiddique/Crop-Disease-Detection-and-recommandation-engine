@@ -1,34 +1,56 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { colors, sizes, space, type } from '../theme';
 import { Icon, type IconName } from './Icon';
+import { Interactive } from './Interactive';
 
-type Variant = 'primary' | 'secondary' | 'guide' | 'library';
-type Props = { label: string; icon: IconName; variant?: Variant; onPress: () => void; disabled?: boolean };
+type Variant = 'primary' | 'secondary' | 'text';
 
-export function Action({ label, icon, variant = 'secondary', onPress, disabled }: Props) {
-  const source = icon === 'camera' || icon === 'gallery';
-  const color = disabled ? colors.disabled : variant === 'primary' ? colors.paper :
-    variant === 'guide' ? colors.muted : colors.ink;
-  return <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }}
-    disabled={disabled} onPress={onPress} style={({ pressed }) => [
-      styles.button, styles[variant], source && styles.source,
-      disabled && styles.disabled, pressed && styles.pressed,
-    ]}>
-    <Icon name={icon} size={source ? sizes.sourceIcon : sizes.icon} color={color} />
-    <Text style={[source ? type.action : type.row, styles.label, { color },
-      variant === 'guide' && styles.underline]}>{label}</Text>
-    {variant === 'library' && <Icon name="arrow" size={16} />}
-  </Pressable>;
+type Props = {
+  label: string;
+  icon?: IconName;
+  variant?: Variant;
+  onPress: () => void;
+  disabled?: boolean;
+  hint?: string;
+};
+
+export function Action({ label, icon, variant = 'secondary', onPress, disabled, hint }: Props) {
+  const foreground = disabled ? colors.disabled : variant === 'primary' ? colors.paper : colors.primary;
+  return (
+    <Interactive
+      accessibilityRole="button"
+      accessibilityHint={hint}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed, hovered }) => [
+        styles.button,
+        styles[variant],
+        (pressed || hovered) && (variant === 'primary' ? styles.primaryPressed : styles.pressed),
+        disabled && styles.disabled,
+      ]}
+    >
+      {icon && <Icon name={icon} color={foreground} />}
+      <Text style={[type.row, styles.label, { color: foreground }]}>{label}</Text>
+    </Interactive>
+  );
 }
+
 const styles = StyleSheet.create({
-  button: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: sizes.action,
-    paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: sizes.radius },
-  source: { minHeight: sizes.source },
-  label: { flex: 1 },
-  primary: { backgroundColor: colors.primary, borderWidth: 2, borderColor: colors.primary },
-  secondary: { backgroundColor: colors.paper, borderWidth: 2, borderColor: colors.primary },
-  library: { backgroundColor: colors.amber, borderWidth: 1, borderColor: colors.amberBorder },
-  guide: { minHeight: sizes.target }, underline: { textDecorationLine: 'underline' },
-  disabled: { backgroundColor: colors.positiveSurface, borderColor: colors.line },
-  pressed: { opacity: 0.75 },
+  button: {
+    minHeight: sizes.action,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.sm,
+    paddingHorizontal: space.md,
+    paddingVertical: space.sm,
+    borderRadius: sizes.radius,
+  },
+  label: { flexShrink: 1, textAlign: 'center' },
+  primary: { backgroundColor: colors.primary },
+  secondary: { backgroundColor: colors.paper, borderWidth: 1, borderColor: colors.line },
+  text: { minHeight: sizes.target },
+  primaryPressed: { backgroundColor: colors.primaryPressed },
+  pressed: { backgroundColor: colors.positiveSurface },
+  disabled: { backgroundColor: colors.disabledSurface, borderColor: colors.border },
 });

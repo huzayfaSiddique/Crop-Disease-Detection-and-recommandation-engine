@@ -4,7 +4,7 @@ from fastapi import APIRouter, File, HTTPException, Request, UploadFile
 from starlette.concurrency import run_in_threadpool
 
 from backend.app import config
-from backend.app.api.schemas import DiseaseDetails, DiseaseListItem, HealthResponse, PredictionResponse
+from backend.app.api.schemas import AnalysisView, CropName, DiseaseDetails, DiseaseListItem, HealthResponse, PredictionResponse
 from backend.app.services.triage_service import build_calibrated_response, details
 from backend.app.utils.image_utils import process_and_validate_image
 
@@ -19,13 +19,20 @@ def ready(request: Request):
 
 
 @router.post("/predict", response_model=PredictionResponse)
-async def predict_crop_disease(request: Request, file: UploadFile = File(...)):
+async def predict_crop_disease(
+    request: Request,
+    file: UploadFile = File(...),
+    crop: CropName | None = None,
+    view: AnalysisView = "full",
+):
     service = ready(request)
+    if view == "center" and crop is None:
+        raise HTTPException(422, "Choose the crop before analyzing the center of a photo.")
     if len((await request.form()).multi_items()) != 1:
         raise HTTPException(422, "Send exactly one image in the file field.")
     image = await run_in_threadpool(process_and_validate_image, file)
-    result = await run_in_threadpool(service.predict, image)
-    return build_calibrated_response(result, service.profiles)
+    result = await run_in_threadpool(service.predict, image, focus=view == "center")
+    return build_calibrated_response(result, service.profiles, expected_crop=crop, view=view)
 
 
 @router.get("/health", response_model=HealthResponse)
