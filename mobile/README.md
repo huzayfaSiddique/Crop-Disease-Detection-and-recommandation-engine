@@ -4,6 +4,8 @@ CropTriage helps growers examine one leaf from Chilli, Citrus, Potato, Tomato or
 
 Use **Scan**, **Crops**, and **Tips** to move between the scanner, crop explorer, and photo guide. On desktop web, drop a supported photo into the upload area or open the file picker. CropTriage keeps scan photos in the active session.
 
+In Review, choose **Crop photo** to move or resize the frame before analysis. For larger images, choose a maximum output size of 800 or 1,600 pixels on the longest side. **Use cropped photo** prepares the image on your device. **Analyze leaf** sends that image to the live scan service. Use **Use original photo** in Review to restore the original.
+
 Use **Try a sample photo** on Scan to open a bundled photo for any of the five crops. The crop is preselected in Review. In Live mode, the Tomato sample returns a possible Septoria Leaf Spot match at about 99.6% on the full-photo scan. Other sample results can be inconclusive.
 
 For Windows PowerShell setup, verification photos, and the HCI walkthrough, see [Run the live app on Windows](../README.md#run-the-live-app-on-windows).

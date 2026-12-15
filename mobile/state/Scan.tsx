@@ -16,25 +16,34 @@ import {
   type Issue,
 } from '../services/domain';
 import { release } from '../services/photo';
+import { releasePhotoEdit, type PhotoEdit } from '../services/crop-photo';
 
 import { predict } from '../services/providers';
 import { requestSlot } from '../services/request-slot';
 
 export type Outcome = { prediction: Prediction } | { issue: Issue };
 function useSession() {
-  const [photo, storePhoto] = useState<Photo | null>(null);
+  const [originalPhoto, storePhoto] = useState<Photo | null>(null);
+  const [photoEdit, storePhotoEdit] = useState<PhotoEdit | null>(null);
+  const photo = photoEdit?.photo ?? originalPhoto;
   const [options, setOptions] = useState<ScanOptions>(defaultScanOptions);
   const setPhoto = useCallback((next: Photo | null, cropHint?: ScanOptions['crop']) => {
     storePhoto(next);
+    storePhotoEdit(null);
     setOptions(next ? { ...defaultScanOptions, crop: next.sampleCrop ?? cropHint ?? null } : defaultScanOptions);
   }, []);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
-  useEffect(
-    () => () => {
-      if (photo) release(photo.uri);
-    },
-    [photo],
-  );
+  const setPhotoEdit = useCallback((next: PhotoEdit | null) => {
+    storePhotoEdit(next);
+    setOptions((current) => ({ ...current, focused: false }));
+    setOutcome(null);
+  }, []);
+  useEffect(() => () => {
+    if (originalPhoto) release(originalPhoto.uri);
+  }, [originalPhoto]);
+  useEffect(() => () => {
+    if (photoEdit) releasePhotoEdit(photoEdit);
+  }, [photoEdit]);
   const [pending, setPending] = useState(false);
   const slot = useRef(requestSlot()).current;
   const cancel = useCallback(() => {
@@ -64,7 +73,7 @@ function useSession() {
     );
     return true;
   }
-  return { photo, setPhoto, options, setOptions, outcome, setOutcome, start, cancel, pending };
+  return { photo, originalPhoto, photoEdit, setPhoto, setPhotoEdit, options, setOptions, outcome, setOutcome, start, cancel, pending };
 }
 const Context = createContext<ReturnType<typeof useSession> | null>(null);
 export function ScanProvider({ children }: PropsWithChildren) {
