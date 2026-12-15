@@ -16,10 +16,14 @@ def test_missing_weights(monkeypatch, tmp_path):
         assert client.post("/api/predict", files={"file": ("leaf.jpg", b"x")}).status_code == 503
 
 
-def test_catalogue_and_missing_education(client):
+def test_catalogue_and_education_profiles(client):
     items = client.get("/api/diseases").json()
     assert len(items) == 10
     assert {item["crop"] for item in items} == {"Chilli", "Citrus", "Potato", "Tomato", "Wheat"}
-    assert client.get("/api/diseases/Tomato___Septoria_Leaf_Spot").json()["symptoms"]
-    for name in ["Tomato___Leaf_Blight", "Wheat___Brown_Rust", "unknown"]:
+    for item in items:
+        detail = client.get("/api/diseases/" + item["class_name"])
+        assert detail.status_code == 200
+        body = detail.json()
+        assert body["symptoms"] and body["prevention"]
+    for name in ["Out_of_Scope___Non_Leaf_or_Unsupported", "unknown"]:
         assert client.get("/api/diseases/" + name).status_code == 404

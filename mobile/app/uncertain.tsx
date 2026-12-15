@@ -42,7 +42,7 @@ export default function Uncertain() {
         cancelled: 'Scan cancelled',
       }[issue]
     : unsupported
-      ? 'Try a supported leaf'
+      ? 'Try again in better lighting'
       : 'No confident match';
   return (
     <Screen>
@@ -52,7 +52,7 @@ export default function Uncertain() {
           {issue
             ? 'Scan interrupted'
             : unsupported
-              ? 'Outside supported scope'
+              ? 'Needs a clearer leaf photo'
               : 'Uncertain result'}
         </Notice>
         <Heading>{title}</Heading>
@@ -60,7 +60,7 @@ export default function Uncertain() {
           {issue
             ? messages[issue]
             : unsupported
-              ? 'This could be a different crop or a non-leaf image. Choose a leaf from Chilli, Citrus, Potato, Tomato or Wheat.'
+              ? 'We could not clearly detect a single leaf. Harsh shadows, dark or cluttered backgrounds, multiple stems, or an unsupported crop can block recognition. Try one flat leaf in natural daylight (Chilli, Citrus, Potato, Tomato or Wheat).'
               : 'Even a clear photo can be difficult to identify. The model could not confidently match this leaf.'}
         </Body>
         <LeafImage
@@ -81,7 +81,9 @@ export default function Uncertain() {
             />
           </>
         ) : 'prediction' in outcome && outcome.prediction.tips.length ? (
-          outcome.prediction.tips.map((tip) => <Body key={tip}>{tip}</Body>)
+          outcome.prediction.tips.map((tip) => (
+            <Body key={tip}>• {tip}</Body>
+          ))
         ) : (
           <Body>
             For another scan, show one leaf in daylight and keep its markings in

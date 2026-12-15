@@ -1,230 +1,167 @@
 {
-  "Tomato___Bacterial_spot": {
-    "display_name": "Bacterial Spot",
-    "crop": "Tomato",
-    "pathogen": "Xanthomonas perforans / euvesicatoria (Bacterium)",
-    "urgency": "High",
+  "Chilli___Healthy": {
+    "display_name": "Healthy Chilli Leaf",
+    "crop": "Chilli",
+    "pathogen": "None (No Disease Detected)",
+    "urgency": "None",
     "symptoms": [
-      "Small, dark brown to black circular lesions (<3mm) on leaves",
-      "Lesions often surrounded by a prominent yellow halo",
-      "Spots may merge, causing leaves to look scorched or ragged",
-      "Dark, raised scabby spots can also appear on green fruit"
+      "Uniform vibrant green, smooth leaves with intact margins",
+      "No circular white-centered spots, leaf curling, or yellowing",
+      "Firm turgid foliage free of lesions or pest webbing"
     ],
-    "organic_remedies": [
-      "Spray copper octanoate or copper soap solution every 7–10 days",
-      "Apply Bacillus subtilis bio-fungicide to suppress bacterial growth",
-      "Prune and safely destroy heavily infected lower foliage (do not compost)"
-    ],
-    "chemical_remedies": [
-      "Apply copper hydroxide tank-mixed with Mancozeb for enhanced efficacy",
-      "Spray streptomycin or oxytetracycline if locally permitted for agricultural use"
-    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
     "prevention": [
-      "Use certified disease-free seeds and resistant varieties",
-      "Avoid overhead sprinkler watering; use drip irrigation at soil level",
-      "Practice a 2–3 year crop rotation away from solanaceous plants (potatoes, peppers)"
+      "Inspect leaf undersides weekly for early pest or fungal activity",
+      "Water at the root zone in the morning so foliage stays dry",
+      "Maintain balanced soil nutrition and good air circulation between plants"
     ]
   },
-  "Tomato___Early_blight": {
+  "Chilli___White_Spot": {
+    "display_name": "White Spot",
+    "crop": "Chilli",
+    "pathogen": "Cercospora capsici (Fungus — Frogeye Leaf Spot)",
+    "urgency": "Medium",
+    "symptoms": [
+      "Circular spots with distinct grayish-white centers and dark brown borders",
+      "Yellow halo surrounding mature lesions on lower and middle leaves",
+      "Severe infection causes heavy yellowing and premature leaf drop"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Use disease-free seeds and transplant healthy nursery seedlings",
+      "Avoid overhead irrigation; water at soil level early in the day",
+      "Remove and destroy fallen infected leaves and rotate away from peppers/solanaceous crops for 2–3 years"
+    ]
+  },
+  "Citrus___Black_Spot": {
+    "display_name": "Black Spot",
+    "crop": "Citrus",
+    "pathogen": "Phyllosticta citricarpa (Fungus)",
+    "urgency": "High",
+    "symptoms": [
+      "Small dark brown to black necrotic spots scattered across older leaves",
+      "Sunken lesions with gray-tan centers and darker raised rims or yellow halos",
+      "Premature defoliation in heavily affected canopy sections"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Clear or mulch fallen infected leaves beneath trees to cut spore release",
+      "Prune dead twigs and open the canopy to speed drying after rain",
+      "Consult a local citrus adviser about preventative copper spray timing during warm wet seasons"
+    ]
+  },
+  "Citrus___Canker": {
+    "display_name": "Canker",
+    "crop": "Citrus",
+    "pathogen": "Xanthomonas citri (Bacterium)",
+    "urgency": "High",
+    "symptoms": [
+      "Raised, corky, crater-like tan or brown lesions visible on both leaf sides",
+      "Water-soaked greasy margin around lesions bordered by a bright yellow halo",
+      "Coalescing lesions leading to ragged foliage and premature leaf drop"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Plant windbreaks around groves to reduce wind-driven rain splash and leaf wounds",
+      "Sanitize pruning tools and avoid working in trees while foliage is wet",
+      "Use certified canker-free nursery stock and consult local extension guidelines for copper protection"
+    ]
+  },
+  "Citrus___Greening": {
+    "display_name": "Greening",
+    "crop": "Citrus",
+    "pathogen": "Candidatus Liberibacter spp. (Bacterium, spread by Citrus Psyllid)",
+    "urgency": "High",
+    "symptoms": [
+      "Asymmetric blotchy yellow mottling across leaves (not symmetrical across the midrib)",
+      "Thickened, leathery leaves with corky raised yellow veins",
+      "Stunted shoots, twig dieback, and sparse yellow canopy growth"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Inspect young flush regularly for Asian citrus psyllids (vectors) and control infestations promptly",
+      "Plant only certified pathogen-free grafted nursery trees",
+      "Consult your local agricultural department before removing or managing confirmed infected trees"
+    ]
+  },
+  "Citrus___Healthy": {
+    "display_name": "Healthy Citrus Leaf",
+    "crop": "Citrus",
+    "pathogen": "None (No Disease Detected)",
+    "urgency": "None",
+    "symptoms": [
+      "Deep glossy green leaves with smooth upper and lower surfaces",
+      "Symmetrical healthy color without blotchy mottling or yellow halos",
+      "No raised corky craters or dark necrotic spots"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Check new leaf flush routinely for psyllids, leafminers, and early spots",
+      "Maintain balanced irrigation and micronutrient nutrition",
+      "Keep orchard floors clean and sanitize pruning shears between trees"
+    ]
+  },
+  "Potato___Early_Blight": {
     "display_name": "Early Blight",
-    "crop": "Tomato",
+    "crop": "Potato",
     "pathogen": "Alternaria solani (Fungus)",
     "urgency": "Medium",
     "symptoms": [
-      "Distinct concentric rings forming a 'target-board' or 'bullseye' pattern",
-      "Lesions initially appear on older, lower foliage near the soil",
-      "Leaf tissue surrounding lesions turns yellow (chlorosis), leading to defoliation",
-      "Dark sunken lesions near the stem base (collar rot)"
+      "Dark brown to black spots with concentric 'target-board' rings",
+      "Spots start on older lower leaves and enlarge toward leaf veins",
+      "Yellowing halo develops around older lesions before leaves wither"
     ],
-    "organic_remedies": [
-      "Apply organic copper fungicide or sulfur powder at first sign of disease",
-      "Mulch heavily around the plant base with straw to stop soil-splash inoculation",
-      "Spray bio-fungicides containing Trichoderma harzianum"
-    ],
-    "chemical_remedies": [
-      "Apply Chlorothalonil or Mancozeb as protective barrier sprays",
-      "Rotate with systemic fungicides like Azoxystrobin or Difenoconazole"
-    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
     "prevention": [
-      "Stake and prune plants to improve airflow and rapid canopy drying",
-      "Sanitize garden tools between plants with a 10% bleach or alcohol solution",
-      "Implement drip irrigation and prune leaves within 12 inches of the soil"
+      "Rotate potato fields out of solanaceous crops (potato, tomato) for 2–3 years",
+      "Maintain balanced fertility and avoid drought stress in mid-season",
+      "Water at soil level early in the day and remove heavily blighted lower leaves"
     ]
   },
-  "Tomato___Late_blight": {
+  "Potato___Healthy": {
+    "display_name": "Healthy Potato Leaf",
+    "crop": "Potato",
+    "pathogen": "None (No Disease Detected)",
+    "urgency": "None",
+    "symptoms": [
+      "Vibrant green compound leaflets with clean margins and natural veining",
+      "No dark concentric rings or water-soaked gray-green blotches",
+      "Firm upright stems and undamaged leaf undersides"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Use certified disease-free seed tubers every planting season",
+      "Hill soil cleanly around stems and avoid over-wet foliage overnight",
+      "Destroy volunteer potato plants around field edges"
+    ]
+  },
+  "Potato___Late_Blight": {
     "display_name": "Late Blight",
-    "crop": "Tomato",
+    "crop": "Potato",
     "pathogen": "Phytophthora infestans (Oomycete)",
     "urgency": "High",
     "symptoms": [
-      "Large, irregular, water-soaked pale green or dark greasy brown blotches",
-      "White fuzzy mildew growth visible on the leaf undersides in humid mornings",
-      "Rapid wilting and collapse of entire branches within 48–72 hours",
-      "Firm, dark, bumpy lesions on green and ripening tomato fruit"
+      "Irregular pale green to dark water-soaked blotches along leaf tips and edges",
+      "White powdery/fuzzy growth on leaf undersides during cool humid mornings",
+      "Rapid browning, shriveling, and collapse of stems and foliage"
     ],
-    "organic_remedies": [
-      "Immediately cut down and bag infected foliage to prevent spore drift",
-      "Spray fixed copper compounds preventatively before rain events",
-      "Destroy (burn or bury deep) all infected crop debris; never compost"
-    ],
-    "chemical_remedies": [
-      "Preventative protectants: Mancozeb or Chlorothalonil",
-      "Curative/translaminar fungicides: Metalaxyl / Mefenoxam or Dimethomorph"
-    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
     "prevention": [
-      "Never plant tomatoes immediately adjacent to potato crops",
-      "Choose certified late-blight resistant hybrids (e.g., Defiant, Mountain Merit)",
-      "Ensure wide plant spacing (at least 24–36 inches) for ventilation"
+      "Plant certified blight-free seed tubers and destroy cull piles immediately",
+      "Avoid planting potatoes beside tomatoes and maximize airflow between rows",
+      "Scout closely during cool, rainy weather and consult an agronomist promptly at first lesions"
     ]
   },
-  "Tomato___Leaf_Mold": {
-    "display_name": "Leaf Mold",
-    "crop": "Tomato",
-    "pathogen": "Passalora fulva (Fungus)",
-    "urgency": "Medium",
-    "symptoms": [
-      "Pale green to yellowish spots with indistinct margins on upper leaf surfaces",
-      "Dense, olive-green or velvety purplish-brown fungal growth on leaf undersides",
-      "Infected leaves curl, wither, and drop prematurely, starting from bottom leaves"
-    ],
-    "organic_remedies": [
-      "Apply copper sulfate or potassium bicarbonate sprays",
-      "Increase greenhouse ventilation with exhaust fans to reduce relative humidity below 85%",
-      "Remove severely infected bottom leaves to open the canopy"
-    ],
-    "chemical_remedies": [
-      "Chlorothalonil, Copper hydroxide, or Boscalid fungicides applied every 7–14 days"
-    ],
-    "prevention": [
-      "Maintain relative humidity below 85% in protected hoop-houses and greenhouses",
-      "Avoid overhead watering and splashing water onto upper foliage",
-      "Select resistant tomato varieties"
-    ]
-  },
-  "Tomato___Septoria_leaf_spot": {
-    "display_name": "Septoria Leaf Spot",
-    "crop": "Tomato",
-    "pathogen": "Septoria lycopersici (Fungus)",
-    "urgency": "Medium",
-    "symptoms": [
-      "Numerous small (1.5–3mm) circular spots with grayish-white centers and dark margins",
-      "Tiny black specks (pycnidia fruiting bodies) visible inside the centers with a magnifying glass",
-      "Heavy infestation causes leaves to turn yellow, dry up, and drop from the base upward"
-    ],
-    "organic_remedies": [
-      "Apply liquid copper or sulfur-based organic fungicides",
-      "Remove and discard all fallen dried leaves around the base of the plant",
-      "Lay clean organic mulch to prevent spores splashing from soil to leaves"
-    ],
-    "chemical_remedies": [
-      "Apply Chlorothalonil, Mancozeb, or Pyraclostrobin fungicides at 7–10 day intervals"
-    ],
-    "prevention": [
-      "Water exclusively at the base of the plant with drip emitters or soaker hoses",
-      "Practice 3-year crop rotations away from nightshade crops",
-      "Disinfect all tomato stakes and cages at the end of every season"
-    ]
-  },
-  "Tomato___Spider_mites Two-spotted_spider_mite": {
-    "display_name": "Spider Mite Infestation",
-    "crop": "Tomato",
-    "pathogen": "Tetranychus urticae (Pest / Arachnid)",
-    "urgency": "Medium",
-    "symptoms": [
-      "Fine yellow or white stippling (tiny speckled dots) across the upper leaf surface",
-      "Delicate, silky webbing visible on leaf undersides and stem crotches",
-      "Leaves turn bronze or grayish, dry out, and take on a sandblasted look",
-      "Microscopic yellow or red mites visible crawling under a 10x lens"
-    ],
-    "organic_remedies": [
-      "Spray insecticidal soap or pure cold-pressed neem oil (diluted to 1%)",
-      "Blast leaf undersides with a firm stream of water to dislodge mites and webs",
-      "Release beneficial predatory mites (Phytoseiulus persimilis)"
-    ],
-    "chemical_remedies": [
-      "Apply miticides such as Bifenazate, Abamectin, or Spiromesifen (avoid broad-spectrum pyrethroids which kill natural predators)"
-    ],
-    "prevention": [
-      "Keep surrounding areas weed-free to eliminate wild mite hosts",
-      "Avoid dusty, extremely dry conditions by mulching walkways",
-      "Mist greenhouse leaves lightly during hot dry spells to raise localized humidity"
-    ]
-  },
-  "Tomato___Target_Spot": {
-    "display_name": "Target Spot",
-    "crop": "Tomato",
-    "pathogen": "Corynespora cassiicola (Fungus)",
-    "urgency": "Medium",
-    "symptoms": [
-      "Small brown pinpoint lesions on upper leaves that enlarge into circular brown spots",
-      "Lesions display faint concentric rings with light brown centers and dark borders",
-      "Severe infections cause rapid yellowing and premature defoliation",
-      "Sunken crater-like spots can develop on fruit"
-    ],
-    "organic_remedies": [
-      "Spray organic copper fungicides or bio-fungicide solutions (Bacillus amyloliquefaciens)",
-      "Prune inner leaves to encourage rapid drying after rain"
-    ],
-    "chemical_remedies": [
-      "Fungicides with active ingredients Azoxystrobin, Chlorothalonil, or Boscalid"
-    ],
-    "prevention": [
-      "Maintain adequate plant spacing and stake tomatoes vertically",
-      "Destroy volunteer tomato plants and solanaceous weeds around fields",
-      "Avoid overhead irrigation"
-    ]
-  },
-  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
-    "display_name": "Yellow Leaf Curl Virus (TYLCV)",
-    "crop": "Tomato",
-    "pathogen": "Begomovirus transmitted by Silverleaf Whiteflies (Bemisia tabaci)",
-    "urgency": "High",
-    "symptoms": [
-      "Severe upward curling and cupping of leaflets",
-      "Prominent yellowing (chlorosis) along leaf margins and interveinal areas",
-      "Stunted, bushy, erect plant growth with shortened internodes",
-      "Flowers abort and drop off; fruit production stops completely"
-    ],
-    "organic_remedies": [
-      "There is no chemical or organic cure once a plant is infected; pull up and destroy infected plants immediately",
-      "Install bright yellow sticky traps to capture and monitor adult whitefly populations",
-      "Spray neem oil or horticultural oil to smother whitefly nymphs"
-    ],
-    "chemical_remedies": [
-      "Target the whitefly vector using systemic insecticides (e.g., Imidacloprid, Acetamiprid, or Pyriproxyfen)"
-    ],
-    "prevention": [
-      "Plant TYLCV-resistant varieties (e.g., Tycoon, Charger, Skyway)",
-      "Cover young nursery seedlings with fine 50-mesh insect netting",
-      "Eradicate weeds such as wild mallow and nightshade that harbor whiteflies"
-    ]
-  },
-  "Tomato___Tomato_mosaic_virus": {
-    "display_name": "Mosaic Virus (ToMV)",
-    "crop": "Tomato",
-    "pathogen": "Tobamovirus (Mechanically transmitted virus)",
-    "urgency": "High",
-    "symptoms": [
-      "Mottled pattern of alternating light green and dark green patches on leaves",
-      "Leaves become distorted, crinkled, or strap-like ('fern-leaf' or 'shoestring')",
-      "Internal browning inside the walls of ripening tomatoes",
-      "Overall stunted and sickly plant growth"
-    ],
-    "organic_remedies": [
-      "No chemical or organic cure exists; carefully dig up and bag infected plants",
-      "Dip pruning shears in 20% non-fat dry milk solution or 10% TSP between plants to neutralize virus particles",
-      "Do not smoke or use tobacco products near tomato plants (tobacco carries the virus)"
-    ],
-    "chemical_remedies": [
-      "None effective against viral pathogens. Focus entirely on sanitization"
-    ],
-    "prevention": [
-      "Plant certified mosaic-resistant seed lines (look for 'ToMV' or 'TMV' on seed packets)",
-      "Thoroughly wash hands with soap before handling tomato seedlings",
-      "Steam or solarize soil before reuse in nursery seed beds"
-    ]
-  },
-  "Tomato___healthy": {
+  "Tomato___Healthy": {
     "display_name": "Healthy Tomato Leaf",
     "crop": "Tomato",
     "pathogen": "None (No Disease Detected)",
@@ -234,17 +171,101 @@
       "Intact leaf texture with natural serrated leaflet edges",
       "No evidence of fungal mycelium, bacterial lesions, or pest webbing"
     ],
-    "organic_remedies": [
-      "No corrective treatment needed",
-      "Maintain consistent soil moisture to prevent blossom end rot",
-      "Apply organic compost tea or balanced balanced 5-5-5 fertilizer once monthly"
-    ],
-    "chemical_remedies": [
-      "No chemicals required. Avoid unnecessary pesticide applications to protect beneficial pollinators"
-    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
     "prevention": [
       "Continue routine crop scouting and weekly inspections of leaf undersides",
-      "Maintain drip irrigation and adequate staking"
+      "Maintain drip irrigation at soil level and adequate staking"
+    ]
+  },
+  "Tomato___Leaf_Blight": {
+    "display_name": "Leaf Blight",
+    "crop": "Tomato",
+    "pathogen": "Foliar Blight Complex (Alternaria / Phytophthora spp.)",
+    "urgency": "High",
+    "symptoms": [
+      "Dark brown or water-soaked irregular blotches or ringed lesions on leaflets",
+      "Spreading marginal yellowing and necrosis starting on older or damp foliage",
+      "Rapid leaf shriveling and stem dieback during humid weather"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Stake and prune lower branches (within 12 inches of soil) to reduce soil splash",
+      "Mulch around the plant base and switch from overhead watering to drip irrigation",
+      "Remove and bag infected debris cleanly and rotate away from tomatoes/potatoes for 2–3 years"
+    ]
+  },
+  "Tomato___Septoria_Leaf_Spot": {
+    "display_name": "Septoria Leaf Spot",
+    "crop": "Tomato",
+    "pathogen": "Septoria lycopersici (Fungus)",
+    "urgency": "Medium",
+    "symptoms": [
+      "Numerous small (1.5–3mm) circular spots with grayish-white centers and dark margins",
+      "Tiny black specks (pycnidia fruiting bodies) visible inside centers under close inspection",
+      "Heavy infection causes leaves to turn yellow, dry up, and drop from the base upward"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Water exclusively at the base of the plant with drip emitters or soaker hoses",
+      "Practice 3-year crop rotations away from nightshade crops",
+      "Disinfect tomato stakes and cages and clear fallen debris at season end"
+    ]
+  },
+  "Wheat___Brown_Rust": {
+    "display_name": "Brown Rust",
+    "crop": "Wheat",
+    "pathogen": "Puccinia triticina (Fungus — Leaf Rust)",
+    "urgency": "High",
+    "symptoms": [
+      "Small, round-to-oval orange-brown powdery pustules scattered randomly on upper leaf surfaces",
+      "Pustules rupture the epidermis and leave dusty reddish-brown spores when rubbed",
+      "Severe infection dries out flag leaves early, reducing grain fill"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Sow locally recommended brown-rust-resistant wheat cultivars",
+      "Eliminate volunteer wheat plants between seasons to break the green bridge",
+      "Scout flag leaves regularly after booting and consult extension guidance if pustules spread rapidly"
+    ]
+  },
+  "Wheat___Healthy": {
+    "display_name": "Healthy Wheat Leaf",
+    "crop": "Wheat",
+    "pathogen": "None (No Disease Detected)",
+    "urgency": "None",
+    "symptoms": [
+      "Clean, upright green leaf blades with smooth parallel venation",
+      "No scattered orange-brown pustules or yellow-orange linear stripes",
+      "Firm leaf tips free of premature yellowing or drying"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Select regionally adapted disease-resistant seed varieties",
+      "Avoid excessive nitrogen fertilization that creates overly dense damp canopies",
+      "Inspect flag leaves weekly from stem elongation through flowering"
+    ]
+  },
+  "Wheat___Yellow_Rust": {
+    "display_name": "Yellow Rust",
+    "crop": "Wheat",
+    "pathogen": "Puccinia striiformis (Fungus — Stripe Rust)",
+    "urgency": "High",
+    "symptoms": [
+      "Bright yellow-to-orange powdery pustules arranged in long narrow stripes along leaf veins",
+      "Yellow chlorotic streaks extending along blades ahead of spore pustules",
+      "Severe cool-weather outbreaks rapidly dry foliage and shrivel kernels"
+    ],
+    "organic_remedies": [],
+    "chemical_remedies": [],
+    "prevention": [
+      "Plant stripe-rust-resistant wheat varieties suited to your region",
+      "Destroy volunteer cereal hosts before sowing the new crop",
+      "Monitor fields closely during cool, damp spring/winter conditions and notify a crop adviser at first stripes"
     ]
   }
 }

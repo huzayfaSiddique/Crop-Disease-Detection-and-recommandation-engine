@@ -29,7 +29,7 @@ Check for `ONLINE`, `model_loaded: true` and 16 ordered classes. Compare `predic
 OMP_NUM_THREADS=2 .venv/bin/python dataset_pipeline/scripts/predict_five_crops.py ml/data/sample_images/septoria_leaf_spot.jpg --model-dir dataset_pipeline/models/v2_five_crops_plus_ood
 ```
 
-On Linux with the CPU build above, `septoria_leaf_spot.jpg` returned `Tomato___Septoria_Leaf_Spot`, `0.9956`, accepted (`HIGH`). Expo shows **99.6%**. For a refusal, choose `dataset_pipeline/data/internet_stress_test_20/20_ood_hotdog.jpg` and expect **Try a supported leaf**.
+On Linux with the CPU build above, `septoria_leaf_spot.jpg` returned `Tomato___Septoria_Leaf_Spot`, `0.9956`, accepted (`HIGH`). Expo shows **99.6%**. For a refusal, choose `dataset_pipeline/data/internet_stress_test_20/20_ood_hotdog.jpg` and expect **Try again in better lighting**.
 
 Start Expo with Node 24 and npm:
 

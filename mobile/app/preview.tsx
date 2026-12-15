@@ -16,7 +16,10 @@ export default function Preview() {
     <Screen>
       <Flow>
         <Heading>Check your photo</Heading>
-        <Body>Can you see the leaf and its markings?</Body>
+        <Body>
+          For best results, center one leaf in natural daylight with clear
+          markings and a simple background.
+        </Body>
         {photo ? (
           <LeafImage
             key={photo.uri}
