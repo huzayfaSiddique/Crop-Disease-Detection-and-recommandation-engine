@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
 
 export const colors = {
-  primary: '#0B2419',
-  primaryPressed: '#133A29',
+  primary: '#15803D',
+  primaryPressed: '#166534',
   accent: '#15803D',
   paper: '#FFFFFF',
   canvas: '#F6F7F4',

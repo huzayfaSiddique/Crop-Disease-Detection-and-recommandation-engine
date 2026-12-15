@@ -177,7 +177,7 @@ export function PhotoCropEditor({ photo, previous, wide, onApply, onCancel }: {
             </Text>
             <Action label={busy ? 'Preparing photo…' : 'Use cropped photo'} icon="check" variant="primary"
               disabled={busy || !decoded} onPress={() => void apply()} />
-            {error && <Notice warning>{error}</Notice>}
+            {error ? <Notice warning>{error}</Notice> : null}
             <View style={styles.secondary}>
               <Action label="Cancel crop" variant="text" onPress={onCancel} />
               <Action label="Reset frame" variant="text" disabled={busy || !decoded} onPress={() => update(fullFrame)} />
