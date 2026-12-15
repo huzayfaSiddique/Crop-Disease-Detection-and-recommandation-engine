@@ -80,6 +80,8 @@ export default function Uncertain() {
               }}
             />
           </>
+        ) : 'prediction' in outcome && outcome.prediction.tips.length ? (
+          outcome.prediction.tips.map((tip) => <Body key={tip}>{tip}</Body>)
         ) : (
           <Body>
             For another scan, show one leaf in daylight and keep its markings in

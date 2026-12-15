@@ -49,26 +49,37 @@ Run just one command at a time. For persistent settings copy .env.example to .en
 
 The catalogue has ten named disease classes. Five healthy classes are scan outcomes and the sixteenth output is a rejection class. An educational Septoria excerpt from the repository's older tomato profile is marked pending review in mock mode. Other missing profiles say so explicitly.
 
-## Connect a compatible backend later
+## Live scans on Linux
 
-The existing checkout expects absent pilot weights and uses pilot preprocessing and triage. Live five-crop inference requires the backend owner's v2 integration. In a working backend environment:
+From the repository root, follow the [Python 3.12 CPU installation](../README.md#run-the-live-model-on-linux) once. Start FastAPI on your private network:
 
 ~~~sh
-# In the repository root, with the backend team's Python environment activated:
-python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
-curl http://127.0.0.1:8000/api/health
+source .venv/bin/activate
+OMP_NUM_THREADS=2 python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
 ~~~
 
-For Android LAN testing, bind --host to the **computer's private Wi-Fi IP** instead of 127.0.0.1. Use only a private reachable network. Set the following in mobile/.env.local, substituting that actual address, then restart with npm start -- --lan --clear.
+In a second terminal at the repository root, check health and submit one photo, then start Expo for the browser:
 
-~~~ini
-EXPO_PUBLIC_PREDICTION_MODE=live
-EXPO_PUBLIC_API_URL=http://YOUR_COMPUTER_WIFI_IP:8000
+~~~sh
+curl -fsS http://127.0.0.1:8000/api/health
+curl -fsS -F 'file=@ml/data/sample_images/septoria_leaf_spot.jpg' http://127.0.0.1:8000/api/predict
+cd mobile
+npm ci
+EXPO_PUBLIC_PREDICTION_MODE=live EXPO_PUBLIC_API_URL=http://127.0.0.1:8000 npm run web -- --port 3000 --clear
 ~~~
 
-For browser-only local testing use http://127.0.0.1:8000 as the base URL and npm run web -- --port 3000 (the current backend allows localhost:3000). For a USB phone with adb reverse tcp:8000 tcp:8000, the phone can also use http://127.0.0.1:8000. Keep public Expo variables free of secrets. Remove a browser scenario override with sessionStorage.removeItem('croptriage-scenario'). It has no effect in live mode.
+Open `http://localhost:3000` (allowed by API CORS). Choose `ml/data/sample_images/septoria_leaf_spot.jpg` from the gallery, check the preview, then tap **Analyze leaf**. Expect **Tomato · Possible condition**, **Septoria Leaf Spot**, **99.6%** (API `0.9956`, `HIGH`). For a failed request, restore connectivity and press **Retry analysis** without selecting the image again.
 
-Before uploading, the mobile client checks GET /api/health for a loaded model with the 16 expected labels in order. POST /api/predict sends multipart field file only. The network implementation sets the boundary. GET /api/diseases and GET /api/diseases/{class_name} provide catalogue and profile content. A health check verifies the advertised labels; the model owners must separately verify actual preprocessing and refusal behavior. Live failures are shown to the user. Mock responses are never substituted.
+For Android, keep FastAPI running, stop Expo and put the phone and computer on the same private Wi-Fi. Find the computer's Wi-Fi IPv4 address using `ip -4 addr`. In `mobile/`, substitute that address:
+
+~~~sh
+WIFI_IP=192.168.1.25
+EXPO_PUBLIC_PREDICTION_MODE=live EXPO_PUBLIC_API_URL=http://$WIFI_IP:8000 npm start -- --lan --clear
+~~~
+
+On the phone, check `http://192.168.1.25:8000/api/health` with the same substitution. Expect `ONLINE`, `model_loaded: true` and 16 classes. Scan the Metro QR code in Expo Go. `127.0.0.1` refers to the phone itself. If health fails, check Wi-Fi isolation and access to TCP 8000; Metro normally uses 8081. For persistent settings put the two `EXPO_PUBLIC_` values with the actual address in `mobile/.env.local` and restart Metro. Keep public variables free of secrets.
+
+Before uploading, the client checks the exact order of all 16 labels. `POST /api/predict` receives just the multipart `file` field (up to 8192 pixels per side and 10 MiB). Unsupported images and low scores lead to retake guidance. Live failures never substitute a simulation. The disease library lists ten conditions; only Tomato Septoria Leaf Spot currently has a matching disease profile. Missing profiles show an unavailable message.
 
 ## Code map
 

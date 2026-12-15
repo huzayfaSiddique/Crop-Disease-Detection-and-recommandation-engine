@@ -1,100 +1,53 @@
-"""
-Automated tests for /api/predict: verifies inference, HCI triage states, and security guards.
-"""
-from pathlib import Path
+import math
+
 import pytest
-from fastapi.testclient import TestClient
-from backend.app.main import app
+
 from backend.app import config
 
-SAMPLE_DIR = config.DATA_DIR / "sample_images"
+PHOTO = (config.PROJECT_ROOT / "ml/data/sample_images/septoria_leaf_spot.jpg").read_bytes()
 
 
-@pytest.fixture(scope="module")
-def client():
-    with TestClient(app) as c:
-        yield c
-
-
-def test_predict_high_confidence(client):
-    """
-    Test uploading a clear leaf photo: must trigger HIGH TRUST (Green).
-    """
-    img_path = SAMPLE_DIR / "yellow_leaf_curl.jpg"
-    assert img_path.exists(), f"Sample image {img_path} missing"
-
-    with open(img_path, "rb") as f:
-        response = client.post(
-            "/api/predict",
-            files={"file": (img_path.name, f, "image/jpeg")}
-        )
-
+@pytest.mark.parametrize("index,confidence,level", [
+    (12, 0.79999, "UNCERTAIN"),  # reference rounds this to 0.8 after deciding
+    (12, 0.80, "MODERATE"),
+    (12, 0.93, "HIGH"),
+    (6, 0.999, "UNCERTAIN"),
+])
+def test_reference_decision(client, index, confidence, level):
+    client.scores.fill_(-100)
+    client.scores[0, 0] = 0
+    client.scores[0, index] = math.log(confidence / (1 - confidence))
+    response = client.post("/api/predict", files={"file": ("leaf.jpg", PHOTO, "image/jpeg")})
     assert response.status_code == 200
-    data = response.json()
-    assert data["success"] is True
-    assert data["triage_level"] == "HIGH"
-    assert data["status_color"] == "EMERALD_GREEN"
-    assert data["confidence"] >= 0.85
-    assert "Yellow Leaf Curl" in data["display_name"]
-    # Chemical and organic remedies must be provided
-    assert len(data["details"]["organic_remedies"]) > 0
-    assert len(data["details"]["chemical_remedies"]) > 0
-    assert data["retake_guidelines"] is None
-    # CPU latency should be sub-150ms
-    assert data["latency_ms"] < 250.0
+    result = response.json()
+    assert result["triage_level"] == level
+    assert result["confidence"] == round(confidence, 4)
+    if level == "UNCERTAIN":
+        assert result["retake_guidelines"]
+        assert not result["details"]["symptoms"]
+        assert not result["details"]["chemical_remedies"]
+        assert result["details"]["crop"] == "Unknown"
+    else:
+        assert result["details"]["symptoms"]
+        assert result["retake_guidelines"] is None
 
 
-def test_predict_uncertain_safety_refusal(client):
-    """
-    Test uploading an ambiguous/non-leaf image: must trigger UNCERTAIN (Red).
-    Chemical remedies must be stripped to prevent pesticide misuse!
-    """
-    img_path = SAMPLE_DIR / "non_leaf_sample.jpg"
-    assert img_path.exists(), f"Sample image {img_path} missing"
-
-    with open(img_path, "rb") as f:
-        response = client.post(
-            "/api/predict",
-            files={"file": (img_path.name, f, "image/jpeg")}
-        )
-
-    assert response.status_code == 200
-    data = response.json()
-    assert data["success"] is True
-    assert data["triage_level"] == "UNCERTAIN"
-    assert data["status_color"] == "ROSE_RED"
-    assert data["confidence"] < 0.60
-    # CRITICAL HCI SAFETY ASSERTION: Chemical remedies must be blanked!
-    assert data["details"]["chemical_remedies"] == []
-    # Retake guidelines must be supplied
-    assert data["retake_guidelines"] is not None
-    assert len(data["retake_guidelines"]) >= 3
+@pytest.mark.parametrize("name,data,mime,status", [
+    ("leaf.jpg", b"", "image/jpeg", 400),
+    ("leaf.php.jpg", PHOTO, "image/jpeg", 400),
+    ("leaf.jpg", b"#!/bin/bash\ninvalid", "image/jpeg", 400),
+    ("leaf.jpg", PHOTO[:30], "image/jpeg", 400),
+    ("leaf.jpg", PHOTO, "image/png", 415),
+    ("leaf.png", PHOTO, "image/jpeg", 415),
+    ("leaf.jpg", bytes(config.MAX_FILE_SIZE_BYTES + 1), "image/jpeg", 413),
+])
+def test_bad_upload(client, name, data, mime, status):
+    response = client.post("/api/predict", files={"file": (name, data, mime)})
+    assert response.status_code == status
+    assert response.json()["detail"]
 
 
-def test_security_double_extension_rejection(client):
-    """
-    Attacker renames a PHP script to shell.php.jpg -> must be rejected with HTTP 400!
-    """
-    fake_content = b"<?php echo 'malicious code'; ?>"
-    response = client.post(
-        "/api/predict",
-        files={"file": ("shell.php.jpg", fake_content, "image/jpeg")}
-    )
-
-    assert response.status_code == 400
-    assert "Security violation" in response.json()["detail"]
-    assert "shell.php.jpg" in response.json()["detail"]
-
-
-def test_security_magic_bytes_script_rejection(client):
-    """
-    Attacker uploads a bash script named script.png -> must fail magic byte check with HTTP 400!
-    """
-    bash_script = b"#!/bin/bash\nrm -rf /\n"
-    response = client.post(
-        "/api/predict",
-        files={"file": ("script.png", bash_script, "image/png")}
-    )
-
-    assert response.status_code == 400
-    assert "Security violation" in response.json()["detail"]
+def test_one_file_only(client):
+    field = ("file", ("leaf.jpg", PHOTO, "image/jpeg"))
+    for files in [[], [field, field], [("other", field[1])]]:
+        assert client.post("/api/predict", files=files).status_code == 422

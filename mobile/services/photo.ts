@@ -33,7 +33,8 @@ export async function selectPhoto(source: Source): Promise<Photo | null> {
   if (result.canceled) return null;
   const a = result.assets[0];
   try {
-    if (!a.width || !a.height) throw new ScanError('invalid');
+    if (!a.width || !a.height || Math.max(a.width, a.height) > 8192)
+      throw new ScanError('invalid');
     let bytes: Uint8Array, size: number;
     if (a.file) {
       size = a.file.size;

@@ -50,7 +50,7 @@ export const percent = (fraction: number) =>
   '%';
 export const messages = {
   invalid:
-    'Choose a JPEG, PNG or WebP photo that opens correctly and is no larger than 10 MiB.',
+    'Choose a JPEG, PNG or WebP photo up to 10 MiB and 8192 pixels per side.',
   network: 'Connection lost. Check your network and try again.',
   server: 'The scan service is unavailable. Please try again.',
   timeout: 'The service took too long to reply. Please try again.',
@@ -132,7 +132,7 @@ export function mapPrediction(input: unknown): Prediction {
         const a = object(x);
         return match(a.class_name, a.confidence);
       })
-      .filter((a) => a.id !== top.id),
+      .filter((a) => a.id !== top.id && a.id !== rejection),
     tips: strings(p.retake_guidelines),
   };
 }
