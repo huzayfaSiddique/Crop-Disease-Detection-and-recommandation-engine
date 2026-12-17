@@ -4,7 +4,7 @@ import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'r
 import { Action } from '../components/Action';
 import { ConnectionStatus } from '../components/ConnectionStatus';
 import { CropCarousel } from '../components/CropCarousel';
-import { Icon, type IconName } from '../components/Icon';
+import { Icon } from '../components/Icon';
 import { Interactive } from '../components/Interactive';
 import { PhotoActions } from '../components/PhotoActions';
 import { Screen } from '../components/Screen';
@@ -12,12 +12,6 @@ import { crops } from '../constants/crops';
 import { catalogue, cropName } from '../services/domain';
 import { useScan } from '../state/Scan';
 import { colors, panel, sizes, space, type } from '../theme';
-
-const checklist = [
-  { label: 'Daylight', icon: 'sun' },
-  { label: 'Plain background', icon: 'frame' },
-  { label: 'Single leaf in focus', icon: 'leaf' },
-] as const satisfies readonly { label: string; icon: IconName }[];
 
 export default function Home() {
   const router = useRouter();
@@ -47,22 +41,28 @@ export default function Home() {
           {selected && <Action label="Choose a different crop" variant="text"
             onPress={() => router.setParams({ scanCrop: '' })} />}
         </View>
-        <View style={[panel, styles.checklist, wide && styles.checklistWide]}>
+        <Interactive
+          accessibilityRole="button"
+          accessibilityLabel="Quick capture guide. Open scan tips"
+          onPress={() => router.navigate('/help')}
+          style={({ pressed, hovered }) => [
+            panel,
+            styles.checklist,
+            wide && styles.checklistWide,
+            (pressed || hovered) && styles.highlight,
+          ]}
+        >
           <View style={styles.checkHeading}>
             <Image accessible={false} source={require('../assets/leaf-example.jpg')} style={styles.reference} />
-            <View style={styles.checkTitle}>
-              <Text accessibilityRole="header" aria-level={2} style={type.section}>Quick capture guide</Text>
-              <View style={styles.qualityList}>
-                {checklist.map(({ label, icon }) => (
-                  <View key={label} style={styles.quality}>
-                    <Icon name={icon} color={colors.accent} size={15} />
-                    <Text style={type.small}>{label}</Text>
-                  </View>
-                ))}
-              </View>
+            <Text accessibilityRole="header" aria-level={2} style={[type.section, styles.checkHeadingText]}>
+              Quick capture guide
+            </Text>
+            <View style={styles.tipsLink}>
+              <Text style={styles.allText}>Tips</Text>
+              <Icon name="arrow" size={16} color={colors.accent} />
             </View>
           </View>
-        </View>
+        </Interactive>
       </View>
 
       <View style={styles.crops}>
@@ -102,13 +102,12 @@ const styles = StyleSheet.create({
   scan: { gap: space.md },
   scanWide: { flex: 1.3, minWidth: 0 },
   display: { fontSize: 44, lineHeight: 50, letterSpacing: -0.88 },
-  checklist: { paddingVertical: space.sm },
+  checklist: { padding: space.md },
   checklistWide: { flex: 1, minWidth: 0 },
   checkHeading: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  checkTitle: { flex: 1, gap: space.xs },
-  reference: { width: 52, height: 52, borderRadius: sizes.thumbnailRadius },
-  qualityList: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.md, rowGap: 2 },
-  quality: { gap: space.xs, flexDirection: 'row', alignItems: 'center' },
+  checkHeadingText: { flex: 1, flexShrink: 1 },
+  tipsLink: { flexDirection: 'row', alignItems: 'center', gap: 2, flexShrink: 0 },
+  reference: { width: 48, height: 48, borderRadius: sizes.thumbnailRadius },
   highlight: { backgroundColor: colors.positiveSurface },
   crops: { marginTop: space.md, paddingBottom: space.md },
   sectionHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' },
